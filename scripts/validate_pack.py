@@ -33,7 +33,14 @@ def advancement_id(path: Path, pack: Path) -> str:
 
 
 def dependency_gate(quest: dict, parent: str) -> bool:
-    for criterion in quest.get("criteria", {}).values():
+    criteria = quest.get("criteria", {})
+    requirements = quest.get("requirements", [])
+    if not isinstance(criteria, dict) or not isinstance(requirements, list):
+        return False
+    gated = set()
+    for key, criterion in criteria.items():
+        if not isinstance(criterion, dict):
+            continue
         conditions = criterion.get("conditions", {})
         if not isinstance(conditions, dict):
             continue
@@ -45,8 +52,11 @@ def dependency_gate(quest: dict, parent: str) -> bool:
             continue
         advancements = type_specific.get("advancements", {})
         if isinstance(advancements, dict) and advancements.get(parent) is True:
-            return True
-    return False
+            gated.add(key)
+    # At least one mandatory AND-group must consist entirely of gated criteria.
+    # An optional OR branch containing a gate is not sufficient.
+    return any(isinstance(group, list) and group and all(key in gated for key in group)
+               for group in requirements)
 
 
 def validate_source(source: Path) -> tuple[list[dict], dict]:
@@ -92,7 +102,7 @@ def validate_source(source: Path) -> tuple[list[dict], dict]:
     for ident, (file, doc) in quests.items():
         parent = doc.get("parent")
         criteria = doc.get("criteria", {})
-        disabled = bool(criteria) and all(
+        disabled = isinstance(criteria, dict) and bool(criteria) and all(
             isinstance(c, dict) and c.get("trigger") == "minecraft:impossible"
             for c in criteria.values()
         )
@@ -100,6 +110,7 @@ def validate_source(source: Path) -> tuple[list[dict], dict]:
             active_count += 1
         if not isinstance(criteria, dict) or not criteria:
             issues.append(finding("error", "CRITERIA_MISSING", ident, str(file)))
+            criteria = {}
         requirements = doc.get("requirements", [])
         if not isinstance(requirements, list) or not requirements:
             issues.append(finding("error", "REQUIREMENTS_MISSING", ident, str(file)))
@@ -209,8 +220,8 @@ def validate_mrpack(file: Path) -> tuple[list[dict], dict]:
                     n.startswith("overrides/config/questz/default/") and n.endswith(".json")
                     for n in names
                 )
-                if legacy_advancements and questz_jars and not new_chapters and not all(
-                    "questz-1.0.1" in p for p in questz_jars
+                if legacy_advancements and not new_chapters and not (
+                    len(questz_jars) == 1 and questz_jars[0] in ("mods/questz-1.0.1.jar", "mods/questz-1.0.1+1.21.1.jar")
                 ):
                     issues.append(finding(
                         "error", "QUESTZ_FORMAT_INCOMPATIBLE", str(file),

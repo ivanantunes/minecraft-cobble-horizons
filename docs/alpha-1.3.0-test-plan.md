@@ -1,4 +1,4 @@
-# Manual test plan — CobbleHorizons 1.3.0-alpha.2.1 (QuestZ compatibility hotfix)
+# Manual test plan — CobbleHorizons 1.3.0-alpha.2.2 (Progression & Stability)
 
 **Status:** test build only. Never overwrite an existing world or publish this
 artifact directly to Modrinth.
@@ -7,8 +7,8 @@ artifact directly to Modrinth.
 
 1. Open [GitHub Actions: experimental alpha MRPack](https://github.com/ivanantunes/minecraft-cobble-horizons/actions/workflows/build-alpha-1.8.4.yml).
 2. Open the latest **successful** run on `feature/1.3.0-living-horizons`.
-3. Download the `CobbleHorizons-1.3.0-alpha.2.1-QUESTZ-FIX-TEST` artifact ZIP.
-4. Extract the archive and import only `CobbleHorizons-1.3.0-alpha.2.1-QuestZ-Fix.mrpack`
+3. Download the `CobbleHorizons-1.3.0-alpha.2.2-TEST` artifact ZIP.
+4. Extract the archive and import only `CobbleHorizons-1.3.0-alpha.2.2.mrpack`
    into a **new** Modrinth App instance.
 5. Use Java 21 and initially allocate 6 GB RAM.
 
@@ -50,7 +50,7 @@ testing. The alpha remains **unverified in-game**, despite static CI passing.
 - [ ] Minecraft starts and opens a brand-new survival world without a crash.
 - [ ] Cobblemon 1.8.4, Fabric Loader 0.19.5, RCT, **QuestZ 1.0.1** and Outbreaks 1.1.2 are present.
 - [ ] All expected resource packs, menus, keybindings, and music work.
-- [ ] Press `L` and verify the QuestZ book loads with the existing campaign.
+- [ ] Check Controls for the QuestZ key binding (vanilla Advancements is a separate screen) and verify the QuestZ book loads with the existing campaign.
 - [ ] Starter → Apricorns → first capture → First Challenger progression works.
 - [ ] Brock is the first required League opponent; level cap starts at 15.
 - [ ] Later Gym/Elite/Champion quests remain gated and do not autocomplete.
@@ -141,3 +141,5 @@ Back up the entire v1.2.0 instance, especially `saves/`, before starting.
 
 For bugs include OS, Java version, alpha version, exact reproduction steps,
 world type (new/upgraded), and a sanitized `latest.log` link.
+
+See [Alpha 2.2 stability](alpha-2.2-stability.md) for the latest fixes and limitations.

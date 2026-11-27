@@ -1,3 +1,5 @@
+> Historical alpha.1 snapshot. For the current Cobblemon 1.8.4 / QuestZ 1.0.1 build and test decisions, see [Alpha 2.2 stability](alpha-2.2-stability.md).
+
 # CobbleHorizons 1.3.0-alpha.1 — compatibility snapshot
 
 This document separates **metadata verification** from **Minecraft runtime testing**.

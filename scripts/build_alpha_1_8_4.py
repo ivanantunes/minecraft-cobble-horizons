@@ -16,11 +16,16 @@ import zipfile
 from pathlib import Path, PurePosixPath
 
 from build_alpha_mrpack import first_party_overlays
+import subprocess
+import re
 from restore_v1_2_sources import V12_SHA256
 
 API = "https://api.modrinth.com/v2"
 INVENTORY = "docs/migration-1.8.4-upload-inventory.json"
 NESTS_VERSION = "e4li5aWm"
+QUESTZ_NEW_VERSION = "v0nd0uqn"
+QUESTZ_PROJECT = "q1Xo6imm"
+ALPHA_VERSION = "1.3.0-alpha.2.2"
 OUTBREAKS_PROJECT = "nxE2RfXE"
 DROP_CONFIGS = {
     "overrides/config/cobblemonnestsdens.json",
@@ -66,6 +71,12 @@ def mod_entries(versions: dict[str, dict], ids: list[str], baseline: dict) -> li
     for vid in ids:
         if vid == NESTS_VERSION:
             continue
+        if vid == QUESTZ_NEW_VERSION:
+            legacy = existing.get(QUESTZ_PROJECT)
+            if not legacy or legacy.get("path") != "mods/questz-1.0.1.jar":
+                raise ValueError("Verified baseline QuestZ 1.0.1 missing")
+            output.append(legacy)
+            continue
         version = versions[vid]
         if "1.21.1" not in version.get("game_versions", []) or "fabric" not in version.get("loaders", []):
             raise ValueError(f"Not a Fabric 1.21.1 release: {vid}")
@@ -105,6 +116,8 @@ def mod_entries(versions: dict[str, dict], ids: list[str], baseline: dict) -> li
 
 
 def build(baseline: Path, repo: Path, target: Path) -> dict:
+    if target.resolve() == baseline.resolve():
+        raise ValueError("Never overwrite the baseline")
     if hashlib.sha256(baseline.read_bytes()).hexdigest() != V12_SHA256:
         raise ValueError("Incorrect v1.2.0 baseline SHA-256")
     inventory = json.loads((repo / INVENTORY).read_text())
@@ -113,6 +126,20 @@ def build(baseline: Path, repo: Path, target: Path) -> dict:
         raise ValueError("Unexpected source version inventory")
     versions = fetch_versions(version_ids)
     firstparty = first_party_overlays(repo)
+    # Include versioned configuration, not runtime/cache files. The verified
+    # baseline supplies untracked resources and other unchanged overrides.
+    excluded = {"config/fancymenu/user_variables.db", "config/jade/usernamecache.json",
+                "config/sodium-fingerprint.json", "config/etf_warnings.json",
+                "config/xaeropatreon.txt"}
+    tracked = subprocess.check_output(["git", "ls-files", "-z", "--", "config"], cwd=repo).decode().split("\0")
+    # Git returns NUL-separated paths, not literal backslash-zero.
+    for relative in tracked:
+        if not relative or relative in excluded or f"overrides/{relative}" in DROP_CONFIGS:
+            continue
+        path = repo / relative
+        if not path.is_file() or path.is_symlink():
+            raise ValueError(f"Missing or unsafe tracked config: {relative}")
+        firstparty[f"overrides/{relative}"] = path.read_bytes()
     with zipfile.ZipFile(baseline) as src:
         if src.testzip() or len(src.namelist()) != len(set(src.namelist())):
             raise ValueError("Corrupt or duplicate baseline entries")
@@ -139,8 +166,8 @@ def build(baseline: Path, repo: Path, target: Path) -> dict:
         if len(manifest["files"]) != 75:
             raise ValueError("Expected 75 Modrinth entries (68 mods + 7 resources)")
         manifest["dependencies"]["fabric-loader"] = "0.19.5"
-        manifest["name"] = "CobbleHorizons 1.3.0 Alpha 2 (Cobblemon 1.8.4)"
-        manifest["versionId"] = "1.3.0-alpha.2-cobblemon-1.8.4-test"
+        manifest["name"] = "CobbleHorizons 1.3.0 Alpha 2.2 — Progression & Stability"
+        manifest["versionId"] = ALPHA_VERSION
         manifest["summary"] = "Experimental Minecraft 1.21.1 / Cobblemon 1.8.4 compatibility build."
         included = set(src.namelist())
         for old in included:
@@ -159,20 +186,26 @@ def build(baseline: Path, repo: Path, target: Path) -> dict:
                     data = firstparty.get(info.filename, src.read(info.filename))
                 out.writestr(info, data)
             for path in sorted(firstparty.keys() - included):
-                out.writestr(path, firstparty[path])
+                if path not in DROP_CONFIGS:
+                    info = zipfile.ZipInfo(path, date_time=(1980, 1, 1, 0, 0, 0))
+                    info.compress_type = zipfile.ZIP_DEFLATED
+                    out.writestr(info, firstparty[path])
     with zipfile.ZipFile(target) as z:
         if z.testzip():
             raise ValueError("Generated package failed CRC")
         if len(set(z.namelist())) != len(z.namelist()):
             raise ValueError("Duplicate ZIP entries")
         actual = json.loads(z.read("modrinth.index.json"))
+        if [f["path"] for f in actual["files"] if f["path"].lower().startswith("mods/questz-")] != ["mods/questz-1.0.1.jar"]:
+            raise ValueError("QuestZ legacy pin was lost")
         if len(actual["files"]) != 75 or actual["dependencies"]["fabric-loader"] != "0.19.5":
             raise ValueError("Bad alpha.2 manifest")
         return {"output": str(target), "sha256": hashlib.sha256(target.read_bytes()).hexdigest(),
                 "entries": len(z.namelist()), "mods": 68, "manifest_files": 75,
                 "loader": "0.19.5", "cobblemon": "1.8.4",
                 "source_updated_mod_versions": len(version_ids),
-                "nests_dens_removed": True, "minecraft_runtime_tested": False}
+                "nests_dens_removed": True, "questz": "1.0.1", "version": ALPHA_VERSION,
+                "minecraft_runtime_tested": False}
 
 
 def main() -> None:

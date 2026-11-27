@@ -65,7 +65,7 @@ Inventory every `modrinth.index.json` file entry by ID, version, dependency,
 distribution URL, and client/server environment. Do not assume the docs list is
 identical to the released manifest.
 
-Evaluate **Cobblemon 1.8.4 as an opt-in experimental branch**, not a requirement
+Evaluate **Cobblemon 1.8.4 in the single 1.3.0 development branch**, not a requirement
 for 1.3.0. Check RCT/Rad Gyms, Mega Showdown, Cobbreeding, SimpleTMs, Myths and
 Legends, Legendary Monuments, RCT Capture Cap, QuestZ triggers, and datapack
 schemas. Replace overlapping systems only after compatibility testing.
@@ -170,3 +170,7 @@ Do not label the alpha as release-ready.
   or saved-world migration behavior.
 - Avoid altering live 1.2.0 content or uploading a Modrinth file during
   development. Only tested release artifacts belong in a final release.
+
+## Current candidate — alpha.2.2
+
+See [Progression & Stability](alpha-2.2-stability.md) for current compatibility decisions and outstanding gameplay gates. The historical alpha.1 section is retained for provenance.

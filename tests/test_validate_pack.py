@@ -120,6 +120,14 @@ class ValidatorTests(unittest.TestCase):
         issues, _ = validate_mrpack(file)
         self.assertNotIn("QUESTZ_FORMAT_INCOMPATIBLE", [issue["code"] for issue in issues])
 
+    def test_optional_or_gate_cannot_bypass_parent(self):
+        from scripts.validate_pack import dependency_gate
+        parent = ROOT_ID
+        doc = {"criteria": {"a": {"conditions": {"player": {"type_specific": {"advancements": {parent: True}}}}}, "b": {"trigger": "minecraft:tick"}}, "requirements": [["a", "b"]]}
+        self.assertFalse(dependency_gate(doc, parent))
+        doc["requirements"] = [["a"], ["b"]]
+        self.assertTrue(dependency_gate(doc, parent))
+
     def test_duplicate_zip_entries_are_detected(self):
         import warnings
         archive_path = self.root / "duplicate.mrpack"
