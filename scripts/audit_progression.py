@@ -64,7 +64,7 @@ def audit(file):
                 errors.append(f"{name}: reward missing {path}")
                 continue
             grants = collections.Counter()
-            for item, quantity in re.findall(r"(?m)^give @s ([a-z0-9_.:/-]+)(?: (\\d+))?$", z.read(path).decode()):
+            for item, quantity in re.findall(r"(?m)^give @s ([a-z0-9_.:/-]+)(?: (\d+))?$", z.read(path).decode()):
                 grants[item] += int(quantity or 1)
             for child, target in quests.items():
                 if child == name:
