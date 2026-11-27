@@ -63,13 +63,26 @@ def audit(file):
             if path not in z.namelist():
                 errors.append(f"{name}: reward missing {path}")
                 continue
-            grants = set(re.findall(r"(?m)^give @s ([a-z0-9_.:/-]+)(?: |$)", z.read(path).decode()))
+            grants = collections.Counter()
+            for item, quantity in re.findall(r"(?m)^give @s ([a-z0-9_.:/-]+)(?: (\\d+))?$", z.read(path).decode()):
+                grants[item] += int(quantity or 1)
             for child, target in quests.items():
-                if target.get("parent") != "cobblehorizons:"+name:
+                if child == name:
                     continue
-                required = {i for c in target["criteria"].values() if c["trigger"] == "minecraft:inventory_changed" for i in items_for(c)}
-                if grants & required:
-                    errors.append(f"{name} -> {child}: reward overlaps child inventory: {sorted(grants & required)}")
+                direct = target.get("parent") == "cobblehorizons:"+name
+                for c in target["criteria"].values():
+                    if c["trigger"] != "minecraft:inventory_changed":
+                        continue
+                    for predicate in c.get("conditions", {}).get("items", []):
+                        values = predicate.get("items", [])
+                        if isinstance(values, str):
+                            values = [values]
+                        count = predicate.get("count", 1)
+                        minimum = count.get("min", 1) if isinstance(count, dict) else count
+                        for item in values:
+                            quantity = grants[item]
+                            if quantity and (direct or quantity >= minimum):
+                                errors.append(f"{name} -> {child}: direct or full-threshold reward overlap {item} ({quantity}/{minimum})")
         if len(quests) != 122:
             errors.append(f"Expected current campaign of 122 definitions, got {len(quests)}")
         manifest = json.loads(z.read("modrinth.index.json"))
@@ -86,7 +99,7 @@ def audit(file):
             if not isinstance(f.get("fileSize"), int) or f["fileSize"] <= 0:
                 errors.append(f"Invalid file size: {f['path']}")
         notes.extend(["RCT defeat milestones are cumulative; existing saved criteria are not reset.",
-                      "Inventory overlap check is limited to direct child quests and literal give commands.",
+                      "Inventory audit rejects direct-child overlaps and full-threshold cross-tree grants from literal give commands. Smaller cross-tree contributions are intentional acquisition; cumulative combinations and existing inventory are not simulated.",
                       "Trigger keys checked against documentation; exact registry, reward execution and event timing require Minecraft tests."])
     return {"quests":len(quests),"triggers":dict(triggers),"errors":errors,"notes":notes}
 

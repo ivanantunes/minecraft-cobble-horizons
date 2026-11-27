@@ -29,7 +29,7 @@ All work stays in `feature/1.3.0-living-horizons` and PR #3. Published
 
 The package audit checks the documented trigger and condition names across
 all advancement definitions, RCT trainer override references, mandatory
-prerequisites, direct reward-to-child inventory overlaps, and manifest
+prerequisites, direct reward-to-child and full-threshold cross-tree inventory overlaps, and manifest
 hash/size fields. It does not emulate Minecraft, cumulative statistics,
 inventory changes, registry validation or saved-world migration.
 
@@ -46,3 +46,7 @@ collect eight Red Apricorns, capture a Pokémon, test trainer and level cap,
 then rewards and the rest of the League. Test postgame event timing, TMs,
 Outbreaks and PokéMart. Dedicated server and backed-up 1.2 world migration
 remain required. No release or merge before these checks.
+
+## Reward follow-up
+
+Six additional rewards (Friendly Capture Kit, Master Capture Protocol, A Different Color, Wild Battle Specialist, Wild Battle Veteran and Evolution Expert) now pay provisional CobbleDollars instead of directly granting the complete inventory requirement of another quest. Prices are deliberately conservative and are not yet balanced in playtests. Smaller grants across independent branches remain valid sources of items, as do purchases; the validator does not simulate accumulated inventory. No advancement IDs or already-earned rewards are reset.
