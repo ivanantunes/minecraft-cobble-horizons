@@ -1,0 +1,49 @@
+{
+  "parent": "cobblehorizons:questz/utility_pokedex",
+  "display": {
+    "icon": {
+      "id": "minecraft:prismarine"
+    },
+    "title": {
+      "text": "Ocean Relics",
+      "color": "gold"
+    },
+    "description": {
+      "text": "Enter an ocean monument.",
+      "color": "gray"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "visit": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": {
+          "type_specific": {
+            "type": "minecraft:player",
+            "advancements": {
+              "cobblehorizons:questz/utility_pokedex": true
+            }
+          },
+          "location": {
+            "structures": [
+              "minecraft:monument"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "visit"
+    ]
+  ],
+  "rewards": {
+    "experience": 150,
+    "function": "cobblehorizons:quest_rewards/expedition_ocean_monument"
+  }
+}

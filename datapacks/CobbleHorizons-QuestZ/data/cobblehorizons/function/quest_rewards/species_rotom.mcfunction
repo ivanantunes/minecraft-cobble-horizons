@@ -1,2 +1,2 @@
-tellraw @s {"text":"Quest complete: Species Hunt: Rotom","color":"aqua"}
-give @s cobblemon:rare_candy 1
+tellraw @s {"text":"Quest complete: Species Record: Rotom","color":"aqua"}
+cobbledollars give @s 5000

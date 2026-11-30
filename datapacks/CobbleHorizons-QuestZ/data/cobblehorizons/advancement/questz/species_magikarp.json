@@ -5,21 +5,34 @@
       "id": "cobblemon:lure_ball"
     },
     "title": {
-      "text": "Species Hunt: Magikarp",
+      "text": "Species Record: Magikarp",
       "color": "white"
     },
     "description": {
-      "text": "Catch a Magikarp. Disabled in 1.2.0: Cobblemon 1.7.3 has no reliable species filter on catch_pokemon.",
+      "text": "After the prerequisite, place exactly one Magikarp in your active party. Captures, trades and existing Pokemon count; move duplicates to the PC.",
       "color": "gray"
     },
     "frame": "goal",
-    "show_toast": false,
+    "show_toast": true,
     "announce_to_chat": false,
-    "hidden": true
+    "hidden": false
   },
   "criteria": {
     "complete": {
-      "trigger": "minecraft:impossible"
+      "trigger": "cobblemon:party",
+      "conditions": {
+        "party": [
+          "cobblemon:magikarp"
+        ],
+        "player": {
+          "type_specific": {
+            "type": "minecraft:player",
+            "advancements": {
+              "cobblehorizons:questz/type_water": true
+            }
+          }
+        }
+      }
     }
   },
   "requirements": [

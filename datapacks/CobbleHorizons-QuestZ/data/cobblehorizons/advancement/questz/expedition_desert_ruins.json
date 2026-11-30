@@ -1,0 +1,49 @@
+{
+  "parent": "cobblehorizons:questz/utility_pokedex",
+  "display": {
+    "icon": {
+      "id": "minecraft:sandstone"
+    },
+    "title": {
+      "text": "Desert Ruins",
+      "color": "gold"
+    },
+    "description": {
+      "text": "Enter a desert pyramid.",
+      "color": "gray"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "visit": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": {
+          "type_specific": {
+            "type": "minecraft:player",
+            "advancements": {
+              "cobblehorizons:questz/utility_pokedex": true
+            }
+          },
+          "location": {
+            "structures": [
+              "minecraft:desert_pyramid"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "visit"
+    ]
+  ],
+  "rewards": {
+    "experience": 150,
+    "function": "cobblehorizons:quest_rewards/expedition_desert_ruins"
+  }
+}

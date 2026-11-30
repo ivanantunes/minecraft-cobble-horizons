@@ -9,7 +9,7 @@
       "color": "white"
     },
     "description": {
-      "text": "Catch your first Pokémon.",
+      "text": "After carrying 8 Red Apricorns and completing Red Apricorn Research, catch a Pokémon.",
       "color": "gray"
     },
     "frame": "task",

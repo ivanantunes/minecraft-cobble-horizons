@@ -1,0 +1,50 @@
+{
+  "parent": "cobblehorizons:questz/utility_pokedex",
+  "display": {
+    "icon": {
+      "id": "minecraft:glow_berries"
+    },
+    "title": {
+      "text": "Cavern Survey",
+      "color": "aqua"
+    },
+    "description": {
+      "text": "Visit lush caves or dripstone caves.",
+      "color": "gray"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "visit": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": {
+          "location": {
+            "biomes": [
+              "minecraft:lush_caves",
+              "minecraft:dripstone_caves"
+            ]
+          },
+          "type_specific": {
+            "type": "minecraft:player",
+            "advancements": {
+              "cobblehorizons:questz/utility_pokedex": true
+            }
+          }
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "visit"
+    ]
+  ],
+  "rewards": {
+    "experience": 80,
+    "function": "cobblehorizons:quest_rewards/expedition_caverns"
+  }
+}
