@@ -17,7 +17,7 @@ for vid in IDS:
             if vid=="PdOzYHKU":
                 print("CRITERION CLASSES", "\\n".join(n for n in names if n.endswith(".class") and ("criterion" in n.lower() or "advancement" in n.lower()))[:18000])
                 for n in names:
-                    if n.endswith(".class") and ("criterion" in n.lower() or "advancement" in n.lower()) and any(x in n.lower() for x in ("catch", "capture", "party")):
+                    if n.endswith(".class") and ("criterion" in n.lower() or "advancement" in n.lower()) and any(x in n.lower() for x in ("catch", "caught", "capture", "party")):
                         print("BYTECODE",n)
                         p=subprocess.run(["javap","-p","-c","-classpath",str(path),n[:-6].replace("/",".")],capture_output=True,text=True,check=True)
                         print(p.stdout[:30000])
@@ -36,6 +36,24 @@ for vid in IDS:
                     if "/advancement/" in n and n.endswith(".json"):
                         print("ADV",n,z.read(n).decode()[:3500])
             else:
+                # Use the exact Java codec to serialize defaults with Minecraft library dependencies.
+                version_index=json.load(urllib.request.urlopen("https://piston-meta.mojang.com/mc/game/version_manifest_v2.json",timeout=30))
+                game=json.load(urllib.request.urlopen(next(x["url"] for x in version_index["versions"] if x["id"]=="1.21.1"),timeout=30))
+                libs=[]
+                for lib in game["libraries"]:
+                    if not lib["name"].startswith(("com.mojang:datafixerupper:","com.google.guava:","com.google.code.gson:","it.unimi.dsi:fastutil:","org.slf4j:slf4j-api:","org.apache.commons:commons-lang3:","com.google.code.findbugs:","org.checkerframework:","com.google.errorprone:","com.google.j2objc:")):
+                        continue
+                    a=lib.get("downloads",{}).get("artifact")
+                    if not a: continue
+                    dest=pathlib.Path(td)/a["path"].split("/")[-1]
+                    content=urllib.request.urlopen(a["url"],timeout=45).read()
+                    assert hashlib.sha1(content).hexdigest()==a["sha1"]
+                    dest.write_bytes(content);libs.append(str(dest))
+                java=pathlib.Path(td)/"PrintDefaults.java"
+                java.write_text('import cobblemon.outbreaks.config.OutbreakConfig; import com.mojang.serialization.JsonOps; public class PrintDefaults { public static void main(String[] args) { System.out.println(OutbreakConfig.CODEC.encodeStart(JsonOps.INSTANCE,OutbreakConfig.defaultInstance()).result().orElseThrow()); } }')
+                cp=":".join([str(path)]+libs)
+                proc=subprocess.run(["java","-cp",cp,str(java)],capture_output=True,text=True)
+                print("OUTBREAK DEFAULTS",proc.stdout.strip(),"CODEC STDERR",proc.stderr[:3000])
                 for n in names:
                     if "config" in n.lower() and n.endswith((".json",".toml",".properties")):
                         print("CONFIG",n,z.read(n).decode()[:10000])
