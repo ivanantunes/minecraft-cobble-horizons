@@ -25,7 +25,7 @@ INVENTORY = "docs/migration-1.8.4-upload-inventory.json"
 NESTS_VERSION = "e4li5aWm"
 QUESTZ_NEW_VERSION = "v0nd0uqn"
 QUESTZ_PROJECT = "q1Xo6imm"
-ALPHA_VERSION = "1.3.0-alpha.2.2"
+ALPHA_VERSION = "1.3.0-alpha.3"
 OUTBREAKS_PROJECT = "nxE2RfXE"
 DROP_CONFIGS = {
     "overrides/config/cobblemonnestsdens.json",
@@ -166,7 +166,7 @@ def build(baseline: Path, repo: Path, target: Path) -> dict:
         if len(manifest["files"]) != 75:
             raise ValueError("Expected 75 Modrinth entries (68 mods + 7 resources)")
         manifest["dependencies"]["fabric-loader"] = "0.19.5"
-        manifest["name"] = "CobbleHorizons 1.3.0 Alpha 2.2 — Progression & Stability"
+        manifest["name"] = "CobbleHorizons 1.3.0 Alpha 3 — Living Horizons"
         manifest["versionId"] = ALPHA_VERSION
         manifest["summary"] = "Experimental Minecraft 1.21.1 / Cobblemon 1.8.4 compatibility build."
         included = set(src.namelist())
@@ -199,7 +199,7 @@ def build(baseline: Path, repo: Path, target: Path) -> dict:
         if [f["path"] for f in actual["files"] if f["path"].lower().startswith("mods/questz-")] != ["mods/questz-1.0.1.jar"]:
             raise ValueError("QuestZ legacy pin was lost")
         if len(actual["files"]) != 75 or actual["dependencies"]["fabric-loader"] != "0.19.5":
-            raise ValueError("Bad alpha.2 manifest")
+            raise ValueError("Bad alpha.3 manifest")
         return {"output": str(target), "sha256": hashlib.sha256(target.read_bytes()).hexdigest(),
                 "entries": len(z.namelist()), "mods": 68, "manifest_files": 75,
                 "loader": "0.19.5", "cobblemon": "1.8.4",

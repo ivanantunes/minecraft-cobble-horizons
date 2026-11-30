@@ -1,0 +1,45 @@
+{
+  "parent": "cobblehorizons:questz/research_alpha_capture",
+  "display": {
+    "icon": {
+      "id": "cobblemon:heavy_ball"
+    },
+    "title": {
+      "text": "Alpha Specialist",
+      "color": "light_purple"
+    },
+    "description": {
+      "text": "Reach three recorded Alpha captures.",
+      "color": "gray"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "capture": {
+      "trigger": "cobblemon:catch_alpha_pokemon",
+      "conditions": {
+        "count": 3,
+        "player": {
+          "type_specific": {
+            "type": "minecraft:player",
+            "advancements": {
+              "cobblehorizons:questz/research_alpha_capture": true
+            }
+          }
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "capture"
+    ]
+  ],
+  "rewards": {
+    "experience": 600,
+    "function": "cobblehorizons:quest_rewards/research_alpha_three"
+  }
+}

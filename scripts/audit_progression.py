@@ -8,11 +8,12 @@ import zipfile
 from pathlib import Path
 
 TRIGGERS = {
-    "minecraft:tick": set(), "minecraft:impossible": set(),
+    "minecraft:tick": set(), "minecraft:impossible": set(), "minecraft:location": set(),
     "minecraft:inventory_changed": {"items", "slots"},
     "cobblemon:pick_starter": {"species", "properties"},
     "cobblemon:catch_pokemon": {"count", "type", "species"},
     "cobblemon:catch_shiny_pokemon": {"count"},
+    "cobblemon:catch_alpha_pokemon": {"count"},
     "cobblemon:battles_won": {"count", "battle_types"},
     "cobblemon:pokemon_defeated": {"count"},
     "cobblemon:pokemon_evolved": {"count", "species", "evolution"},
@@ -83,8 +84,8 @@ def audit(file):
                             quantity = grants[item]
                             if quantity and (direct or quantity >= minimum):
                                 errors.append(f"{name} -> {child}: direct or full-threshold reward overlap {item} ({quantity}/{minimum})")
-        if len(quests) != 122:
-            errors.append(f"Expected current campaign of 122 definitions, got {len(quests)}")
+        if len(quests) != 136:
+            errors.append(f"Expected current campaign of 136 definitions, got {len(quests)}")
         manifest = json.loads(z.read("modrinth.index.json"))
         if manifest["dependencies"] != {"minecraft":"1.21.1","fabric-loader":"0.19.5"}:
             errors.append("Unexpected base dependencies")

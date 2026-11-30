@@ -1,4 +1,4 @@
-# Manual test plan — CobbleHorizons 1.3.0-alpha.2.2 (Progression & Stability)
+# Manual test plan — CobbleHorizons 1.3.0-alpha.3 (Living Horizons)
 
 **Status:** test build only. Never overwrite an existing world or publish this
 artifact directly to Modrinth.
@@ -7,8 +7,8 @@ artifact directly to Modrinth.
 
 1. Open [GitHub Actions: experimental alpha MRPack](https://github.com/ivanantunes/minecraft-cobble-horizons/actions/workflows/build-alpha-1.8.4.yml).
 2. Open the latest **successful** run on `feature/1.3.0-living-horizons`.
-3. Download the `CobbleHorizons-1.3.0-alpha.2.2-TEST` artifact ZIP.
-4. Extract the archive and import only `CobbleHorizons-1.3.0-alpha.2.2.mrpack`
+3. Download the `CobbleHorizons-1.3.0-alpha.3-TEST` artifact ZIP.
+4. Extract the archive and import only `CobbleHorizons-1.3.0-alpha.3.mrpack`
    into a **new** Modrinth App instance.
 5. Use Java 21 and initially allocate 6 GB RAM.
 
@@ -143,3 +143,13 @@ For bugs include OS, Java version, alpha version, exact reproduction steps,
 world type (new/upgraded), and a sanitized `latest.log` link.
 
 See [Alpha 2.2 stability](alpha-2.2-stability.md) for the latest fixes and limitations.
+
+## Alpha 3 — new content test
+
+- [ ] After Field Pokédex, visit one biome in each regional survey and check the correct survey completes. A different biome must not grant it.
+- [ ] Horizon Atlas requires all six surveys, with one reward.
+- [ ] Before Horizon Elite, research quests do not complete.
+- [ ] Capture a non-Alpha: Alpha research must not complete. Capture an Alpha: verify the intended milestone.
+- [ ] Verify recorded Alpha/Shiny/battle/capture/evolution thresholds and one-time rewards after relog.
+- [ ] Verify Horizon Research Master only after all five milestone quests.
+- [ ] Continue pending Alpha 2.2 tests: normal trainer, currency, level caps and Brock.

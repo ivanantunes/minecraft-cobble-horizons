@@ -1,0 +1,46 @@
+{
+  "parent": "cobblehorizons:questz/horizon_elite",
+  "display": {
+    "icon": {
+      "id": "cobblemon:ultra_ball"
+    },
+    "title": {
+      "text": "Capture Laureate",
+      "color": "gold"
+    },
+    "description": {
+      "text": "Reach 150 recorded Pokémon captures.",
+      "color": "gray"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "capture": {
+      "trigger": "cobblemon:catch_pokemon",
+      "conditions": {
+        "count": 150,
+        "type": "any",
+        "player": {
+          "type_specific": {
+            "type": "minecraft:player",
+            "advancements": {
+              "cobblehorizons:questz/horizon_elite": true
+            }
+          }
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "capture"
+    ]
+  ],
+  "rewards": {
+    "experience": 500,
+    "function": "cobblehorizons:quest_rewards/research_catch_150"
+  }
+}

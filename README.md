@@ -1,4 +1,4 @@
-> **Development note — 1.3.0 Alpha 2.2:** the tables below document the published 1.2.0 baseline. The current test candidate uses Cobblemon 1.8.4, Fabric 0.19.5, QuestZ 1.0.1 and Outbreaks 1.1.2; Nests & Dens is excluded. See [current stability notes](docs/alpha-2.2-stability.md) for details.
+> **Development note — 1.3.0 Alpha 3:** the tables below document the published 1.2.0 baseline. The current test candidate uses Cobblemon 1.8.4, Fabric 0.19.5, QuestZ 1.0.1 and Outbreaks 1.1.2; Nests & Dens is excluded. See [current stability notes](docs/alpha-3-living-horizons.md) for details.
 
 <div align="center">
 
