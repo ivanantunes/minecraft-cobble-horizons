@@ -15,8 +15,9 @@ for vid in IDS:
         with zipfile.ZipFile(path) as z:
             names=z.namelist()
             if vid=="PdOzYHKU":
+                print("CRITERION CLASSES", "\\n".join(n for n in names if n.endswith(".class") and ("criterion" in n.lower() or "advancement" in n.lower()))[:18000])
                 for n in names:
-                    if n.endswith(".class") and ("CatchPokemonCriterion" in n or "CatchAlphaPokemonCriterion" in n):
+                    if n.endswith(".class") and ("criterion" in n.lower() or "advancement" in n.lower()) and any(x in n.lower() for x in ("catch", "capture", "party")):
                         print("BYTECODE",n)
                         p=subprocess.run(["javap","-p","-c","-classpath",str(path),n[:-6].replace("/",".")],capture_output=True,text=True,check=True)
                         print(p.stdout[:30000])
@@ -33,7 +34,7 @@ for vid in IDS:
                         lang=json.loads(z.read(n))
                         print("ITEMS",json.dumps({k:v for k,v in lang.items() if k.startswith("item.") and any(word in k for word in ("mew","articuno","zapdos","moltres","lugia","ho_oh","rayquaza","radar","summon"))},ensure_ascii=False)[:10000])
                     if "/advancement/" in n and n.endswith(".json"):
-                        print("ADV",n)
+                        print("ADV",n,z.read(n).decode()[:3500])
             else:
                 for n in names:
                     if "config" in n.lower() and n.endswith((".json",".toml",".properties")):
