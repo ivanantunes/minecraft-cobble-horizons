@@ -226,27 +226,27 @@
     "offers": [
       {
         "item": "cobblemon:potion",
-        "price": "2500"
+        "price": "2000"
       },
       {
         "item": "cobblemon:super_potion",
-        "price": "6000"
+        "price": "5000"
       },
       {
         "item": "cobblemon:hyper_potion",
-        "price": "12000"
+        "price": "10000"
       },
       {
         "item": "cobblemon:revive",
-        "price": "15000"
+        "price": "12000"
       },
       {
         "item": "cobblemon:full_restore",
-        "price": "25000"
+        "price": "20000"
       },
       {
         "item": "cobblemon:max_revive",
-        "price": "50000"
+        "price": "35000"
       }
     ]
   },
@@ -255,39 +255,84 @@
     "offers": [
       {
         "item": "cobblemon:fire_stone",
-        "price": "18000"
+        "price": "15000"
       },
       {
         "item": "cobblemon:water_stone",
-        "price": "18000"
+        "price": "15000"
       },
       {
         "item": "cobblemon:thunder_stone",
-        "price": "18000"
+        "price": "15000"
       },
       {
         "item": "cobblemon:leaf_stone",
-        "price": "18000"
+        "price": "15000"
       },
       {
         "item": "cobblemon:moon_stone",
-        "price": "24000"
+        "price": "20000"
       },
       {
         "item": "cobblemon:dawn_stone",
-        "price": "24000"
+        "price": "20000"
       },
       {
         "item": "cobblemon:dusk_stone",
-        "price": "24000"
+        "price": "20000"
       },
       {
         "item": "cobblemon:shiny_stone",
-        "price": "24000"
+        "price": "20000"
       },
       {
         "item": "cobblemon:sun_stone",
-        "price": "24000"
+        "price": "20000"
+      }
+    ]
+  },
+  {
+    "name": "Training & Held Items",
+    "offers": [
+      {
+        "item": "cobblemon:ability_capsule",
+        "price": "35000"
+      },
+      {
+        "item": "cobblemon:ability_patch",
+        "price": "100000"
+      },
+      {
+        "item": "cobblemon:choice_band",
+        "price": "45000"
+      },
+      {
+        "item": "cobblemon:choice_scarf",
+        "price": "45000"
+      },
+      {
+        "item": "cobblemon:choice_specs",
+        "price": "45000"
+      },
+      {
+        "item": "cobblemon:assault_vest",
+        "price": "45000"
+      },
+      {
+        "item": "cobblemon:leftovers",
+        "price": "35000"
+      },
+      {
+        "item": "cobblemon:soothe_bell",
+        "price": "15000"
+      },
+      {
+        "item": "cobblemon:lucky_egg",
+        "price": "45000"
+      },
+      {
+        "item": "cobblemon:eviolite",
+        "price": "40000"
       }
     ]
   }

@@ -1,4 +1,4 @@
-# Manual test plan — CobbleHorizons 1.3.0-alpha.3 (Living Horizons)
+# Manual test plan — CobbleHorizons 1.3.0-alpha.4 (Integrated Living Horizons)
 
 **Status:** test build only. Never overwrite an existing world or publish this
 artifact directly to Modrinth.
@@ -7,8 +7,8 @@ artifact directly to Modrinth.
 
 1. Open [GitHub Actions: experimental alpha MRPack](https://github.com/ivanantunes/minecraft-cobble-horizons/actions/workflows/build-alpha-1.8.4.yml).
 2. Open the latest **successful** run on `feature/1.3.0-living-horizons`.
-3. Download the `CobbleHorizons-1.3.0-alpha.3-TEST` artifact ZIP.
-4. Extract the archive and import only `CobbleHorizons-1.3.0-alpha.3.mrpack`
+3. Download the `CobbleHorizons-1.3.0-alpha.4-TEST` artifact ZIP.
+4. Extract the archive and import only `CobbleHorizons-1.3.0-alpha.4.mrpack`
    into a **new** Modrinth App instance.
 5. Use Java 21 and initially allocate 6 GB RAM.
 
@@ -153,3 +153,14 @@ See [Alpha 2.2 stability](alpha-2.2-stability.md) for the latest fixes and limit
 - [ ] Verify recorded Alpha/Shiny/battle/capture/evolution thresholds and one-time rewards after relog.
 - [ ] Verify Horizon Research Master only after all five milestone quests.
 - [ ] Continue pending Alpha 2.2 tests: normal trainer, currency, level caps and Brock.
+
+## Integrated Alpha 4 test
+
+- [ ] Finish outstanding Alpha 2.2 currency, trainer and cap tests.
+- [ ] Test twelve Species Records: wrong species must not grant it; move exactly one target into active party after its prerequisite. Trade/PC transfer intentionally count; move duplicate targets to PC.
+- [ ] Mega accessory, Mega Stone and Mega Evolution addon advancements unlock their research after Horizon Elite.
+- [ ] Summon Mew, Ho-Oh, Heatran, Darkrai and Cresselia through Legendary Monuments; native milestones count, not generic captures.
+- [ ] Visit desert pyramid, ocean monument and stronghold; Archaeologist requires all three and Horizon Atlas.
+- [ ] Confirm shop offers/prices and currency payouts once; loading window title and resource packs.
+- [ ] Living Horizons Master requires all five listed branches.
+- [ ] Test land/water Outbreaks, preserve generated config/cobblemon_outbreaks.json and record FPS/TPS, waves and shiny behavior.

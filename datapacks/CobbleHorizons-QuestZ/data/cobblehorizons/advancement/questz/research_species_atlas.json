@@ -1,0 +1,56 @@
+{
+  "parent": "cobblehorizons:questz/utility_pokedex",
+  "display": {
+    "icon": {
+      "id": "cobblemon:pokedex_red"
+    },
+    "title": {
+      "text": "Species Atlas",
+      "color": "aqua"
+    },
+    "description": {
+      "text": "Complete all twelve species records using active-party checks.",
+      "color": "gray"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "complete": {
+      "trigger": "minecraft:tick",
+      "conditions": {
+        "player": {
+          "type_specific": {
+            "type": "minecraft:player",
+            "advancements": {
+              "cobblehorizons:questz/utility_pokedex": true,
+              "cobblehorizons:questz/species_beldum": true,
+              "cobblehorizons:questz/species_dratini": true,
+              "cobblehorizons:questz/species_eevee": true,
+              "cobblehorizons:questz/species_gastly": true,
+              "cobblehorizons:questz/species_gible": true,
+              "cobblehorizons:questz/species_larvitar": true,
+              "cobblehorizons:questz/species_magikarp": true,
+              "cobblehorizons:questz/species_pikachu": true,
+              "cobblehorizons:questz/species_ralts": true,
+              "cobblehorizons:questz/species_riolu": true,
+              "cobblehorizons:questz/species_rotom": true,
+              "cobblehorizons:questz/species_snorlax": true
+            }
+          }
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "complete"
+    ]
+  ],
+  "rewards": {
+    "experience": 350,
+    "function": "cobblehorizons:quest_rewards/research_species_atlas"
+  }
+}

@@ -38,6 +38,7 @@ class ShopTests(unittest.TestCase):
         groups = {g["name"]: g for g in self.groups}
         self.assertEqual(6, len(groups["Medicine"]["offers"]))
         self.assertEqual(9, len(groups["Evolution Stones"]["offers"]))
+        self.assertEqual(10, len(groups["Training & Held Items"]["offers"]))
 
 
 if __name__ == "__main__":

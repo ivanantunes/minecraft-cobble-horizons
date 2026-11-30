@@ -11,7 +11,8 @@ TRIGGERS = {
     "minecraft:tick": set(), "minecraft:impossible": set(), "minecraft:location": set(),
     "minecraft:inventory_changed": {"items", "slots"},
     "cobblemon:pick_starter": {"species", "properties"},
-    "cobblemon:catch_pokemon": {"count", "type", "species"},
+    "cobblemon:catch_pokemon": {"count", "type"},
+    "cobblemon:party": {"party"},
     "cobblemon:catch_shiny_pokemon": {"count"},
     "cobblemon:catch_alpha_pokemon": {"count"},
     "cobblemon:battles_won": {"count", "battle_types"},
@@ -46,6 +47,10 @@ def audit(file):
                     errors.append(f"{name}/{key}: unknown trigger {trigger}")
                 elif set(cond) - TRIGGERS[trigger] - {"player"}:
                     errors.append(f"{name}/{key}: unknown condition keys {set(cond) - TRIGGERS[trigger] - {'player'}}")
+                if name.startswith("questz/species_"):
+                    expected = "cobblemon:" + name.split("species_", 1)[1]
+                    if trigger != "cobblemon:party" or cond.get("party") != [expected]:
+                        errors.append(f"{name}: species record must match exact active-party species {expected}")
                 if trigger == "rctmod:defeat_count":
                     # Defeats are cumulative historical milestones. Require
                     # separate mandatory defeat and parent criteria, never OR.
@@ -84,8 +89,8 @@ def audit(file):
                             quantity = grants[item]
                             if quantity and (direct or quantity >= minimum):
                                 errors.append(f"{name} -> {child}: direct or full-threshold reward overlap {item} ({quantity}/{minimum})")
-        if len(quests) != 136:
-            errors.append(f"Expected current campaign of 136 definitions, got {len(quests)}")
+        if len(quests) != 151:
+            errors.append(f"Expected current campaign of 151 definitions, got {len(quests)}")
         manifest = json.loads(z.read("modrinth.index.json"))
         if manifest["dependencies"] != {"minecraft":"1.21.1","fabric-loader":"0.19.5"}:
             errors.append("Unexpected base dependencies")

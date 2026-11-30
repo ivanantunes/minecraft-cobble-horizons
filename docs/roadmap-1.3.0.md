@@ -178,3 +178,7 @@ See [Progression & Stability](alpha-2.2-stability.md) for current compatibility 
 ## Alpha 3 — Living Horizons
 
 Implemented six regional surveys and Horizon Atlas, five post-League research milestones plus Alpha Field Research and Horizon Research Master (14 new quests). Dependencies, League IDs and existing advancements retained. Legendary/Mega and species-specific objectives remain deferred until the actual capture/evolution predicates and addon IDs are proven. See [Alpha 3 notes](alpha-3-living-horizons.md).
+
+## Alpha 4 — Integrated content candidate
+
+15 new quests, twelve species records reactivated with the exact party predicate, native Mega and Legendary Monuments milestones, structure expeditions, capstones, shop balancing and loading-window branding. See [integrated notes](alpha-4-integrated.md). No mod dependency changes. Outbreak tuning remains pending a complete generated config and runtime validation.
