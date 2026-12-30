@@ -1,0 +1,45 @@
+{
+  "parent": "cobblehorizons:questz/horizon_elite",
+  "display": {
+    "icon": {
+      "id": "cobblemon:ultra_ball"
+    },
+    "title": {
+      "text": "Alpha Field Research",
+      "color": "light_purple"
+    },
+    "description": {
+      "text": "Record an Alpha capture with the League completed.",
+      "color": "gray"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "capture": {
+      "trigger": "cobblemon:catch_alpha_pokemon",
+      "conditions": {
+        "count": 1,
+        "player": {
+          "type_specific": {
+            "type": "minecraft:player",
+            "advancements": {
+              "cobblehorizons:questz/horizon_elite": true
+            }
+          }
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "capture"
+    ]
+  ],
+  "rewards": {
+    "experience": 400,
+    "function": "cobblehorizons:quest_rewards/research_alpha_capture"
+  }
+}

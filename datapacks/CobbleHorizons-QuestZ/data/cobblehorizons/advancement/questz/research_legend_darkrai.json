@@ -1,0 +1,45 @@
+{
+  "parent": "cobblehorizons:questz/horizon_elite",
+  "display": {
+    "icon": {
+      "id": "legendarymonuments:newmoon_whistle"
+    },
+    "title": {
+      "text": "Nightmare Research",
+      "color": "gold"
+    },
+    "description": {
+      "text": "Summon Darkrai through Legendary Monuments. Earlier native milestones count.",
+      "color": "gray"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "complete": {
+      "trigger": "minecraft:tick",
+      "conditions": {
+        "player": {
+          "type_specific": {
+            "type": "minecraft:player",
+            "advancements": {
+              "cobblehorizons:questz/horizon_elite": true,
+              "legendarymonuments:dark_side_of_the_moon": true
+            }
+          }
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "complete"
+    ]
+  ],
+  "rewards": {
+    "experience": 350,
+    "function": "cobblehorizons:quest_rewards/research_legend_darkrai"
+  }
+}

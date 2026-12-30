@@ -1,2 +1,2 @@
-tellraw @s {"text":"Quest complete: Species Hunt: Gastly","color":"aqua"}
-give @s cobblemon:rare_candy 1
+tellraw @s {"text":"Quest complete: Species Record: Gastly","color":"aqua"}
+cobbledollars give @s 2500

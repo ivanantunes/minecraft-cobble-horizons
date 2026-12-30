@@ -1,0 +1,45 @@
+{
+  "parent": "cobblehorizons:questz/horizon_elite",
+  "display": {
+    "icon": {
+      "id": "mega_showdown:mega_bracelet"
+    },
+    "title": {
+      "text": "Mega Initiate",
+      "color": "gold"
+    },
+    "description": {
+      "text": "Earn the Mega Showdown advancement for obtaining a Mega Bracelet.",
+      "color": "gray"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "complete": {
+      "trigger": "minecraft:tick",
+      "conditions": {
+        "player": {
+          "type_specific": {
+            "type": "minecraft:player",
+            "advancements": {
+              "cobblehorizons:questz/horizon_elite": true,
+              "mega_showdown:mega_showdown/mega/get_any_mega_bracelet": true
+            }
+          }
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "complete"
+    ]
+  ],
+  "rewards": {
+    "experience": 200,
+    "function": "cobblehorizons:quest_rewards/research_mega_accessory"
+  }
+}

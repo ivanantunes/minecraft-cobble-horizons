@@ -1,4 +1,4 @@
-# CobbleHorizons 1.2.0
+# CobbleHorizons 1.3.0 - Living Horizons
 # Loads bundled datapacks automatically in every new and existing world.
 config_version = 4
 enable_system_global_packs = false

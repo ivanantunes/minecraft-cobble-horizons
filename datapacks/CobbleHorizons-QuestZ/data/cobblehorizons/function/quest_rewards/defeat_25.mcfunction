@@ -1,2 +1,2 @@
 tellraw @s {"text":"Quest complete: Wild Battle Specialist","color":"aqua"}
-give @s cobblemon:revive 2
+cobbledollars give @s 15000

@@ -1,0 +1,45 @@
+{
+  "parent": "cobblehorizons:questz/research_champion_first_battle",
+  "display": {
+    "icon": {
+      "id": "cobblemon:choice_specs"
+    },
+    "title": {
+      "text": "Battle Laureate",
+      "color": "gold"
+    },
+    "description": {
+      "text": "Reach 100 recorded Pokémon battle victories.",
+      "color": "gray"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "battle": {
+      "trigger": "cobblemon:battles_won",
+      "conditions": {
+        "count": 100,
+        "player": {
+          "type_specific": {
+            "type": "minecraft:player",
+            "advancements": {
+              "cobblehorizons:questz/research_champion_first_battle": true
+            }
+          }
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "battle"
+    ]
+  ],
+  "rewards": {
+    "experience": 500,
+    "function": "cobblehorizons:quest_rewards/research_battle_100"
+  }
+}

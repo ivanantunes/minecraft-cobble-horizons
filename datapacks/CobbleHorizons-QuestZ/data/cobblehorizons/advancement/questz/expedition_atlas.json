@@ -1,0 +1,50 @@
+{
+  "parent": "cobblehorizons:questz/utility_pokedex",
+  "display": {
+    "icon": {
+      "id": "minecraft:filled_map"
+    },
+    "title": {
+      "text": "Horizon Atlas",
+      "color": "aqua"
+    },
+    "description": {
+      "text": "Complete all six regional surveys.",
+      "color": "gray"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "complete": {
+      "trigger": "minecraft:tick",
+      "conditions": {
+        "player": {
+          "type_specific": {
+            "type": "minecraft:player",
+            "advancements": {
+              "cobblehorizons:questz/utility_pokedex": true,
+              "cobblehorizons:questz/expedition_woodland": true,
+              "cobblehorizons:questz/expedition_drylands": true,
+              "cobblehorizons:questz/expedition_highlands": true,
+              "cobblehorizons:questz/expedition_coast": true,
+              "cobblehorizons:questz/expedition_caverns": true,
+              "cobblehorizons:questz/expedition_frost": true
+            }
+          }
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "complete"
+    ]
+  ],
+  "rewards": {
+    "experience": 250,
+    "function": "cobblehorizons:quest_rewards/expedition_atlas"
+  }
+}

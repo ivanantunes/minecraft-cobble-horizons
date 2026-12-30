@@ -1,2 +1,2 @@
 tellraw @s {"text":"Quest complete: Evolution Expert","color":"aqua"}
-give @s cobblemon:ability_capsule 1
+cobbledollars give @s 20000

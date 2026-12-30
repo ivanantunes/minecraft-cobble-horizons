@@ -1,0 +1,47 @@
+{
+  "parent": "cobblehorizons:questz/horizon_elite",
+  "display": {
+    "icon": {
+      "id": "cobblemon:rare_candy"
+    },
+    "title": {
+      "text": "Evolution Laureate",
+      "color": "gold"
+    },
+    "description": {
+      "text": "Reach 30 recorded Pokémon evolutions.",
+      "color": "gray"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "evolve": {
+      "trigger": "cobblemon:pokemon_evolved",
+      "conditions": {
+        "count": 30,
+        "species": "any",
+        "evolution": "any",
+        "player": {
+          "type_specific": {
+            "type": "minecraft:player",
+            "advancements": {
+              "cobblehorizons:questz/horizon_elite": true
+            }
+          }
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "evolve"
+    ]
+  ],
+  "rewards": {
+    "experience": 500,
+    "function": "cobblehorizons:quest_rewards/research_evolve_30"
+  }
+}
