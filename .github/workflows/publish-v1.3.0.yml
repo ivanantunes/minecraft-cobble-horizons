@@ -1,0 +1,66 @@
+name: Publish CobbleHorizons v1.3.0
+on:
+  push:
+    branches: [master]
+    paths:
+      - .github/workflows/publish-v1.3.0.yml
+permissions:
+  actions: read
+  contents: write
+concurrency:
+  group: publish-cobblehorizons-v1.3.0
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.repository == 'ivanantunes/minecraft-cobble-horizons' && github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TAG: v1.3.0
+      TARGET: bc5f6a6e8802152fc5ee1a5f263a2d7ede0a35b9
+      EXPECTED_SHA: 9e7316de5af5533a7830a8bb5568dbc24ae9658bff6e2f50914562e97513482a
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify merged release source and fetch approved build
+        run: |
+          set -euo pipefail
+          git merge-base --is-ancestor "$TARGET" HEAD
+          test "$(git rev-parse "$TARGET^{tree}")" = "37f6eee0ca50f866feb6c603ac37c78a64214cc2"
+          test "$(gh run view 52815581634 --json conclusion --jq .conclusion)" = success
+          gh run download 52815581634 --name CobbleHorizons-1.3.0-PUBLICATION-READY --dir approved
+          cp approved/dist/CobbleHorizons-1.3.0.mrpack CobbleHorizons.1.3.0.mrpack
+          printf '%s  %s\n' "$EXPECTED_SHA" CobbleHorizons.1.3.0.mrpack > CobbleHorizons.1.3.0.mrpack.sha256
+          sha256sum -c CobbleHorizons.1.3.0.mrpack.sha256
+          python - <<'PY'
+          import json, zipfile
+          with zipfile.ZipFile("CobbleHorizons.1.3.0.mrpack") as z:
+              assert z.testzip() is None
+              m=json.loads(z.read("modrinth.index.json"))
+              assert m["versionId"]=="1.3.0"
+              assert len(m["files"])==75
+              assert m["dependencies"]=={"minecraft":"1.21.1","fabric-loader":"0.20.1"}
+          PY
+      - name: Create draft, verify attached file, publish stable release
+        run: |
+          set -euo pipefail
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "Release already exists; refusing to overwrite it."
+            exit 1
+          fi
+          if gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$TAG" >/dev/null 2>&1; then
+            echo "Tag already exists; refusing to overwrite it."
+            exit 1
+          fi
+          gh release create "$TAG" CobbleHorizons.1.3.0.mrpack CobbleHorizons.1.3.0.mrpack.sha256 \
+            --target "$TARGET" --title "CobbleHorizons 1.3.0" \
+            --notes-file docs/release-v1.3.0.md --draft
+          rid="$(gh api "repos/$GITHUB_REPOSITORY/releases" --jq '.[] | select(.tag_name=="v1.3.0" and .draft) | .id')"
+          test -n "$rid"
+          actual="$(gh api "repos/$GITHUB_REPOSITORY/releases/$rid/assets" --jq '.[] | select(.name=="CobbleHorizons.1.3.0.mrpack" and .state=="uploaded") | .digest')"
+          test "$actual" = "sha256:$EXPECTED_SHA"
+          gh release edit "$TAG" --draft=false --prerelease=false --latest
+          test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$TAG" --jq .object.sha)" = "$TARGET"
+          gh release view "$TAG" --json url,isDraft,isPrerelease,tagName,assets
