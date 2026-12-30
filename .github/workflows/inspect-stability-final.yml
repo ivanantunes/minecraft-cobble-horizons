@@ -1,0 +1,24 @@
+name: Inspect exact hotfix compatibility resources
+on:
+  push:
+    branches: [hotfix/1.3.1-stability]
+    paths: [scripts/inspect_stability_final.py, .github/workflows/inspect-stability-final.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Get published manifest
+        run: curl -fsSL --retry 3 https://github.com/ivanantunes/minecraft-cobble-horizons/releases/download/v1.3.0/CobbleHorizons.1.3.0.mrpack -o /tmp/base.mrpack
+      - run: mkdir -p dist && python scripts/inspect_stability_final.py /tmp/base.mrpack dist/final-evidence.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stability-final-evidence
+          path: dist/final-evidence.json
