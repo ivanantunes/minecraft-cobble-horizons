@@ -2,6 +2,17 @@
 
 All notable changes to CobbleHorizons are documented here.
 
+## [1.3.0-rc.1] — Unreleased
+
+### Living Horizons
+- Updated Cobblemon to 1.8.4 and Fabric Loader to 0.20.1 on Minecraft 1.21.1 / Java 21.
+- 150 active quests (+43), 12 Species Records, regional/structure expeditions, Alpha/Shiny Research, Mega Mastery, Legendary Research and Living Horizons Master.
+- Added Cobblemon Outbreaks 1.1.2 and expanded PokéMart to 78 offers.
+- Preserved the original League ID and advancement IDs. Updated 20 requested dependencies in Alpha 5; exact tested file versions are frozen for RC1.
+- Removed incompatible Nests & Dens 1.3.3. Keep QuestZ 1.0.1 and Myths & Legends 1.9.0; legacy SimpleTMs remains for item compatibility.
+- Corrected distribution environment metadata and removed five inherited cache/runtime files. Refresh version identification; retain proven menu art and music.
+- Expanded release QA to compare dependency hashes, progression IDs, economy, native advancement references and distribution metadata. Full campaign, dedicated server and world migration remain unverified.
+
 ## [1.2.0] — 2026-08-22
 
 ### League progression, identity overhaul, keybind stabilization and long-play balance

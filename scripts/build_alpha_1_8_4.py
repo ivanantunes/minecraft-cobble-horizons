@@ -28,12 +28,18 @@ INVENTORY = "docs/migration-1.8.4-upload-inventory.json"
 NESTS_VERSION = "e4li5aWm"
 QUESTZ_NEW_VERSION = "v0nd0uqn"
 QUESTZ_PROJECT = "q1Xo6imm"
-ALPHA_VERSION = "1.3.0-alpha.5"
+ALPHA_VERSION = "1.3.0-rc.1"
+FROZEN_FILES_SHA256 = "687a2452a230113ec8f7a2c2e9a35327e1871b2d91e81fa753fd33f1e2451873"
 FABRIC_LOADER = "0.20.1"
 OUTBREAKS_PROJECT = "nxE2RfXE"
 DROP_CONFIGS = {
     "overrides/config/cobblemonnestsdens.json",
     "overrides/config/cobblemonnestsdens-client.json",
+    "overrides/config/fancymenu/user_variables.db",
+    "overrides/config/jade/usernamecache.json",
+    "overrides/config/sodium-fingerprint.json",
+    "overrides/config/etf_warnings.json",
+    "overrides/config/xaeropatreon.txt",
 }
 HEADERS = {"User-Agent": "CobbleHorizons/1.3.0-alpha.2 (+https://github.com/ivanantunes/minecraft-cobble-horizons)"}
 
@@ -178,10 +184,27 @@ def build(baseline: Path, repo: Path, target: Path) -> dict:
         manifest["files"] = non_mods + mod_entries(versions, version_ids, manifest)
         if len(manifest["files"]) != 75:
             raise ValueError("Expected 75 Modrinth entries (68 mods + 7 resources)")
+        # Freeze every distribution path, URL, hash and file size to the Alpha 5
+        # that passed the player's smoke test. Environment metadata may be corrected.
+        frozen = sorted(({k:v for k,v in f.items() if k != "env"} for f in manifest["files"]), key=lambda f:f["path"])
+        if hashlib.sha256(json.dumps(frozen,sort_keys=True,separators=(",",":")).encode()).hexdigest() != FROZEN_FILES_SHA256:
+            raise ValueError("Dependency freeze changed; review against tested Alpha 5")
+        for f in manifest["files"]:
+            path = f["path"]
+            if path.startswith("shaderpacks/"):
+                f["env"] = {"client":"required","server":"unsupported"}
+            elif path.startswith("resourcepacks/"):
+                # Global Packs also references these files; retain on server until verified.
+                pass
+            elif path.startswith("mods/athena-"):
+                # Exact CobbleFurnies 1.2.1 JAR requires Athena; its Fabric environment is *.
+                f["env"]["server"] = "required"
+            elif path.startswith(("mods/xaeroworldmap-","mods/xaerominimap-","mods/emi-","mods/fancymenu_")):
+                f["env"]["server"] = "optional"
         manifest["dependencies"]["fabric-loader"] = FABRIC_LOADER
-        manifest["name"] = "CobbleHorizons 1.3.0 Alpha 5 — Living Horizons"
+        manifest["name"] = "CobbleHorizons 1.3.0 RC1 — Living Horizons"
         manifest["versionId"] = ALPHA_VERSION
-        manifest["summary"] = "Experimental Minecraft 1.21.1 / Cobblemon 1.8.4 compatibility build."
+        manifest["summary"] = "Living Horizons release candidate: League, research, expeditions and a refreshed PokéMart."
         included = set(src.namelist())
         for old in included:
             if old.startswith("overrides/datapacks/CobbleHorizons-") and not old.endswith("/") and old not in firstparty:
@@ -212,7 +235,7 @@ def build(baseline: Path, repo: Path, target: Path) -> dict:
         if [f["path"] for f in actual["files"] if f["path"].lower().startswith("mods/questz-")] != ["mods/questz-1.0.1.jar"]:
             raise ValueError("QuestZ legacy pin was lost")
         if len(actual["files"]) != 75 or actual["dependencies"]["fabric-loader"] != FABRIC_LOADER:
-            raise ValueError("Bad alpha.5 manifest")
+            raise ValueError("Bad RC1 manifest")
         return {"output": str(target), "sha256": hashlib.sha256(target.read_bytes()).hexdigest(),
                 "entries": len(z.namelist()), "mods": 68, "manifest_files": 75,
                 "loader": FABRIC_LOADER, "cobblemon": "1.8.4",
@@ -226,7 +249,7 @@ def main() -> None:
     parser.add_argument("--baseline", required=True, type=Path)
     parser.add_argument("--repo", type=Path, default=Path("."))
     parser.add_argument("--output", required=True, type=Path)
-    parser.add_argument("--report", type=Path, default=Path("dist/alpha2-build-report.json"))
+    parser.add_argument("--report", type=Path, default=Path("dist/rc1-build-report.json"))
     args = parser.parse_args()
     result = build(args.baseline, args.repo.resolve(), args.output)
     args.report.parent.mkdir(parents=True, exist_ok=True)

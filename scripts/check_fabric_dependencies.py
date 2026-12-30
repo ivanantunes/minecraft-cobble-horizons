@@ -98,7 +98,25 @@ def main():
             errors.append(f"{filename}: requires {dep} {constraints}, found {candidates}")
         elif kind=="breaks" and "true" in vals:
             errors.append(f"{filename}: breaks {dep} {constraints}, found {candidates}")
-    report={"verified_jars":len(files),"nested_metadata_records":len(metas)-len(files),"predicates":len(checks),"loader":loader,"errors":errors,"limitations":"top-level required and breaks predicates against available providers; nested selection, environments, mixins and runtime are not simulated"}
+    # Validate server provider availability independently from client-only files.
+    server_paths={f["path"] for f in files if f.get("env",{}).get("server")!="unsupported"}
+    # Optional providers may be absent on a dedicated install; required top-level
+    # dependencies should not depend solely on excluded/optional providers.
+    required_paths={f["path"] for f in files if f.get("env",{}).get("server")=="required"}
+    server_providers={"minecraft","fabricloader","java"}
+    for filename,depth,meta in metas:
+        parent=filename.split("!",1)[0]
+        if parent in required_paths and meta.get("environment","*")!="client":
+            server_providers.add(meta["id"])
+            server_providers.update(meta.get("provides",[]))
+    server_missing=[]
+    for filename,meta in roots:
+        if filename in required_paths and meta.get("environment","*")!="client":
+            for dep in meta.get("depends",{}):
+                if dep not in server_providers:
+                    server_missing.append(f"{filename}: server required provider missing {dep}")
+    errors.extend(server_missing)
+    report={"server_required_files":len(required_paths),"server_eligible_files":len(server_paths),"server_required_provider_errors":server_missing,"verified_jars":len(files),"nested_metadata_records":len(metas)-len(files),"predicates":len(checks),"loader":loader,"errors":errors,"limitations":"top-level required and breaks predicates against available providers; nested selection, environments, mixins and runtime are not simulated"}
     a.report.write_text(json.dumps(report,indent=2)+"\n")
     print(json.dumps(report,indent=2))
     raise SystemExit(bool(errors))

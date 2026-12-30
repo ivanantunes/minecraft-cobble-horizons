@@ -1,4 +1,4 @@
-> **Development note — 1.3.0 Alpha 5:** the tables below document the published 1.2.0 baseline. The current test candidate uses Cobblemon 1.8.4, Fabric 0.20.1, QuestZ 1.0.1 and Outbreaks 1.1.2; Nests & Dens is excluded. See [current stability notes](docs/alpha-5-december-updates.md) for details.
+> **Living Horizons 1.3.0 RC1:** release candidate, not yet public. Minecraft 1.21.1 / Cobblemon 1.8.4 / Fabric 0.20.1 / Java 21, 68 mods, 150 gameplay quests and 78 shop offers. See [RC1 release notes](docs/rc1-release-notes.md), [migration guide](docs/rc1-migration-guide.md) and [test results](docs/rc1-validation.md). The latest public version and historical sections below remain 1.2.0.
 
 <div align="center">
 

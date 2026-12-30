@@ -182,3 +182,7 @@ Implemented six regional surveys and Horizon Atlas, five post-League research mi
 ## Alpha 4 — Integrated content candidate
 
 15 new quests, twelve species records reactivated with the exact party predicate, native Mega and Legendary Monuments milestones, structure expeditions, capstones, shop balancing and loading-window branding. See [integrated notes](alpha-4-integrated.md). No mod dependency changes. Outbreak tuning remains pending a complete generated config and runtime validation.
+
+## RC1 — Feature freeze
+
+The core Living Horizons scope is implemented. See [RC1 release notes](rc1-release-notes.md) and [migration guide](rc1-migration-guide.md). Optional badge-gated shops, capture-only hunts, dedicated repeatable custom quests, major QuestZ/Myths migrations and new visual artwork are not part of this candidate. The exact Alpha 5 file set is frozen. Release remains conditional on smoke tests, server and migration evidence, not merely static validation.
