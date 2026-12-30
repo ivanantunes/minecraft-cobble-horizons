@@ -44,6 +44,8 @@ import com.google.gson.JsonParser;
 import java.nio.file.*;
 public class CheckOutbreaks {
  public static void main(String[] args) throws Exception {
+  net.minecraft.class_155.method_36208();
+  net.minecraft.class_2966.method_12851();
   var cfg=args.length==0 ? OutbreakConfig.defaultInstance() :
       OutbreakConfig.CODEC.parse(JsonOps.INSTANCE,JsonParser.parseString(Files.readString(Path.of(args[0])))).result().orElseThrow();
   System.out.println("CONFIG_JSON "+OutbreakConfig.CODEC.encodeStart(JsonOps.INSTANCE,cfg).result().orElseThrow());
@@ -52,7 +54,7 @@ public class CheckOutbreaks {
         def codec(*args):
             p=subprocess.run(["java","-cp",cp,str(java),*args],capture_output=True,text=True,timeout=60)
             if p.returncode: raise RuntimeError(p.stdout+"\n"+p.stderr)
-            return json.loads(next(l[12:] for l in p.stdout.splitlines() if l.startswith("CONFIG_JSON ")))
+            return json.loads(next(l.split("CONFIG_JSON ",1)[1] for l in p.stdout.splitlines() if "CONFIG_JSON " in l))
         original=codec()
         profile=tune(json.loads(json.dumps(original)))
         path=td/"profile.json";path.write_text(json.dumps(profile))
