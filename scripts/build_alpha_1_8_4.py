@@ -12,6 +12,9 @@ import hashlib
 import json
 import urllib.parse
 import urllib.request
+import urllib.error
+import concurrent.futures
+import time
 import zipfile
 from pathlib import Path, PurePosixPath
 
@@ -45,15 +48,19 @@ def project_from_url(item: dict) -> str | None:
 
 
 def fetch_versions(ids: list[str]) -> dict[str, dict]:
-    versions = {}
-    for pos in range(0, len(ids), 16):
-        batch = ids[pos:pos + 16]
-        query = urllib.parse.urlencode({"ids": json.dumps(batch)})
-        request = urllib.request.Request(f"{API}/versions?{query}", headers=HEADERS)
-        with urllib.request.urlopen(request, timeout=45) as response:
-            result = json.load(response)
-        for version in result:
-            versions[version["id"]] = version
+    # Fetch individual immutable version IDs: batch endpoint can return HTTP 500.
+    def resolve(vid):
+        for attempt in range(3):
+            try:
+                req = urllib.request.Request(f"{API}/version/{vid}", headers=HEADERS)
+                with urllib.request.urlopen(req, timeout=45) as response:
+                    return json.load(response)
+            except (urllib.error.URLError, TimeoutError):
+                if attempt == 2:
+                    raise
+                time.sleep(2 ** attempt)
+    with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool:
+        versions = {v["id"]: v for v in pool.map(resolve, ids)}
     if set(ids) != set(versions):
         raise ValueError(f"Missing published Modrinth versions: {set(ids)-set(versions)}")
     return versions
