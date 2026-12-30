@@ -2,6 +2,14 @@
 
 All notable changes to CobbleHorizons are documented here.
 
+## [1.3.1] — In development
+
+- Temporarily remove Cobblemon Outbreaks 1.1.2 due to confirmed `NoSuchMethodError` with Cobblemon 1.8.4.
+- Repair eight invalid battle/evolution criteria without changing IDs, criterion names, counts, prerequisites or rewards; restore their dependent quest branches.
+- Correct obsolete default Iris shader filename.
+- Generate targeted compatibility data overrides for the pinned Legendary Monuments and Cobblemon Extra Structures JARs; review other log findings.
+- Preserve worlds and existing player data. Test candidate only; no release yet.
+
 ## [1.3.0] — Unreleased
 
 ### Living Horizons

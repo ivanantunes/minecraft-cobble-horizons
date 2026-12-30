@@ -24,14 +24,20 @@
         "count": 15,
         "species": "any",
         "evolution": "any",
-        "player": {
-          "type_specific": {
-            "type": "minecraft:player",
-            "advancements": {
-              "cobblehorizons:questz/evolve_05": true
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type_specific": {
+                "type": "minecraft:player",
+                "advancements": {
+                  "cobblehorizons:questz/evolve_05": true
+                }
+              }
             }
           }
-        }
+        ]
       }
     }
   },
