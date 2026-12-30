@@ -1,4 +1,4 @@
-name: Build CobbleHorizons 1.3.0 Alpha 4 - Cobblemon 1.8.4
+name: Build CobbleHorizons 1.3.0 Alpha 5 - Cobblemon 1.8.4
 
 on:
   push:
@@ -9,6 +9,8 @@ on:
       - scripts/build_alpha_mrpack.py
       - docs/migration-1.8.4-upload-inventory.json
       - docs/alpha2-shaderpack-pins.json
+      - docs/alpha5-mod-pins.json
+      - scripts/check_fabric_dependencies.py
       - config/**
       - scripts/validate_pack.py
       - scripts/audit_progression.py
@@ -21,7 +23,7 @@ permissions:
   contents: read
 
 jobs:
-  alpha4:
+  alpha5:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -36,29 +38,36 @@ jobs:
             https://github.com/ivanantunes/minecraft-cobble-horizons/releases/download/v1.2.0/CobbleHorizons.1.2.0.mrpack \
             -o /tmp/CobbleHorizons-v1.2.0.mrpack
           echo 'fccfeb290946191c30f6c5e2783fc90e3564e04b36d3794d8c666d73ce57a40a  /tmp/CobbleHorizons-v1.2.0.mrpack' | sha256sum -c -
-      - name: Build pinned 1.8.4 alpha.4 MRPack
+      - name: Build pinned 1.8.4 alpha.5 MRPack
         run: |
           python scripts/build_alpha_1_8_4.py \
             --baseline /tmp/CobbleHorizons-v1.2.0.mrpack --repo . \
-            --output dist/CobbleHorizons-1.3.0-alpha.4.mrpack \
-            --report dist/alpha4-build-report.json
+            --output dist/CobbleHorizons-1.3.0-alpha.5.mrpack \
+            --report dist/alpha5-build-report.json
       - name: Strict datapack and MRPack validation
         run: |
           python scripts/validate_pack.py --source . \
-            --mrpack dist/CobbleHorizons-1.3.0-alpha.4.mrpack \
-            --output dist/alpha4-audit.json
+            --mrpack dist/CobbleHorizons-1.3.0-alpha.5.mrpack \
+            --output dist/alpha5-audit.json
       - name: Audit packaged campaign semantics and reward overlaps
-        run: python scripts/audit_progression.py dist/CobbleHorizons-1.3.0-alpha.4.mrpack --report dist/progression-audit.json
-      - name: Upload alpha 4 for manual Minecraft tests only
+        run: python scripts/audit_progression.py dist/CobbleHorizons-1.3.0-alpha.5.mrpack --report dist/progression-audit.json
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Verify all manifest JARs and Fabric dependency predicates
+        run: python scripts/check_fabric_dependencies.py dist/CobbleHorizons-1.3.0-alpha.5.mrpack --report dist/fabric-dependency-audit.json
+      - name: Upload alpha 5 for manual Minecraft tests only
         if: success()
         uses: actions/upload-artifact@v4
         with:
-          name: CobbleHorizons-1.3.0-alpha.4-TEST
+          name: CobbleHorizons-1.3.0-alpha.5-TEST
           path: |
-            dist/CobbleHorizons-1.3.0-alpha.4.mrpack
-            dist/alpha4-build-report.json
-            dist/alpha4-audit.json
+            dist/CobbleHorizons-1.3.0-alpha.5.mrpack
+            dist/alpha5-build-report.json
+            dist/alpha5-audit.json
             dist/progression-audit.json
+            dist/fabric-dependency-audit.json
           retention-days: 30
 
 # Do not publish to Modrinth or merge until runtime and save migration pass.

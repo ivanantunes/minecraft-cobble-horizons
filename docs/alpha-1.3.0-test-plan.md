@@ -1,4 +1,4 @@
-# Manual test plan — CobbleHorizons 1.3.0-alpha.4 (Integrated Living Horizons)
+# Manual test plan — CobbleHorizons 1.3.0-alpha.5 (December dependency refresh)
 
 **Status:** test build only. Never overwrite an existing world or publish this
 artifact directly to Modrinth.
@@ -7,8 +7,8 @@ artifact directly to Modrinth.
 
 1. Open [GitHub Actions: experimental alpha MRPack](https://github.com/ivanantunes/minecraft-cobble-horizons/actions/workflows/build-alpha-1.8.4.yml).
 2. Open the latest **successful** run on `feature/1.3.0-living-horizons`.
-3. Download the `CobbleHorizons-1.3.0-alpha.4-TEST` artifact ZIP.
-4. Extract the archive and import only `CobbleHorizons-1.3.0-alpha.4.mrpack`
+3. Download the `CobbleHorizons-1.3.0-alpha.5-TEST` artifact ZIP.
+4. Extract the archive and import only `CobbleHorizons-1.3.0-alpha.5.mrpack`
    into a **new** Modrinth App instance.
 5. Use Java 21 and initially allocate 6 GB RAM.
 
@@ -48,7 +48,7 @@ testing. The alpha remains **unverified in-game**, despite static CI passing.
 
 - [ ] MRPack imports without the previously observed Modrinth import exception.
 - [ ] Minecraft starts and opens a brand-new survival world without a crash.
-- [ ] Cobblemon 1.8.4, Fabric Loader 0.19.5, RCT, **QuestZ 1.0.1** and Outbreaks 1.1.2 are present.
+- [ ] Cobblemon 1.8.4, Fabric Loader 0.20.1, RCT, **QuestZ 1.0.1** and Outbreaks 1.1.2 are present.
 - [ ] All expected resource packs, menus, keybindings, and music work.
 - [ ] Check Controls for the QuestZ key binding (vanilla Advancements is a separate screen) and verify the QuestZ book loads with the existing campaign.
 - [ ] Starter → Apricorns → first capture → First Challenger progression works.
@@ -164,3 +164,7 @@ See [Alpha 2.2 stability](alpha-2.2-stability.md) for the latest fixes and limit
 - [ ] Confirm shop offers/prices and currency payouts once; loading window title and resource packs.
 - [ ] Living Horizons Master requires all five listed branches.
 - [ ] Test land/water Outbreaks, preserve generated config/cobblemon_outbreaks.json and record FPS/TPS, waves and shiny behavior.
+
+## Short smoke test for alpha.5
+
+Fresh instance, Java 21; check title menu, new world, QuestZ, existing rewards, rendering/shaders, map/PokéNav, and no new log errors. Full campaign, structures, dedicated server and backed-up migration remain release gates, not required of the player on each candidate.

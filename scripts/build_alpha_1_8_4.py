@@ -25,7 +25,8 @@ INVENTORY = "docs/migration-1.8.4-upload-inventory.json"
 NESTS_VERSION = "e4li5aWm"
 QUESTZ_NEW_VERSION = "v0nd0uqn"
 QUESTZ_PROJECT = "q1Xo6imm"
-ALPHA_VERSION = "1.3.0-alpha.4"
+ALPHA_VERSION = "1.3.0-alpha.5"
+FABRIC_LOADER = "0.20.1"
 OUTBREAKS_PROJECT = "nxE2RfXE"
 DROP_CONFIGS = {
     "overrides/config/cobblemonnestsdens.json",
@@ -108,8 +109,8 @@ def mod_entries(versions: dict[str, dict], ids: list[str], baseline: dict) -> li
         raise ValueError(f"Expected 68 distinct compatible mods, found {len(output)}")
     if not any(x["path"].startswith("mods/Cobblemon-fabric-1.8.4+") for x in output):
         raise ValueError("Cobblemon 1.8.4 is missing")
-    if not any("fabric-language-kotlin-1.14.2" in x["path"] for x in output):
-        raise ValueError("Fabric Language Kotlin 1.14.2 missing")
+    if not any("fabric-language-kotlin-1.14.4" in x["path"] for x in output):
+        raise ValueError("Fabric Language Kotlin 1.14.4 missing")
     if any("cobblemonnestsdens" in x["path"].lower() for x in output):
         raise ValueError("Incompatible Nests & Dens is still present")
     return output
@@ -124,6 +125,11 @@ def build(baseline: Path, repo: Path, target: Path) -> dict:
     version_ids = inventory["modrinth_mod_version_ids"].split()
     if len(version_ids) != 69 or len(set(version_ids)) != 69 or NESTS_VERSION not in version_ids:
         raise ValueError("Unexpected source version inventory")
+    pins = json.loads((repo / "docs/alpha5-mod-pins.json").read_text())
+    replacements = {r["old"]: r["id"] for r in pins["replacements"]}
+    if not set(replacements) <= set(version_ids):
+        raise ValueError("Pinned update does not match historical inventory")
+    version_ids = [replacements.get(v, v) for v in version_ids]
     versions = fetch_versions(version_ids)
     firstparty = first_party_overlays(repo)
     # Include versioned configuration, not runtime/cache files. The verified
@@ -165,8 +171,8 @@ def build(baseline: Path, repo: Path, target: Path) -> dict:
         manifest["files"] = non_mods + mod_entries(versions, version_ids, manifest)
         if len(manifest["files"]) != 75:
             raise ValueError("Expected 75 Modrinth entries (68 mods + 7 resources)")
-        manifest["dependencies"]["fabric-loader"] = "0.19.5"
-        manifest["name"] = "CobbleHorizons 1.3.0 Alpha 4 — Living Horizons"
+        manifest["dependencies"]["fabric-loader"] = FABRIC_LOADER
+        manifest["name"] = "CobbleHorizons 1.3.0 Alpha 5 — Living Horizons"
         manifest["versionId"] = ALPHA_VERSION
         manifest["summary"] = "Experimental Minecraft 1.21.1 / Cobblemon 1.8.4 compatibility build."
         included = set(src.namelist())
@@ -198,11 +204,11 @@ def build(baseline: Path, repo: Path, target: Path) -> dict:
         actual = json.loads(z.read("modrinth.index.json"))
         if [f["path"] for f in actual["files"] if f["path"].lower().startswith("mods/questz-")] != ["mods/questz-1.0.1.jar"]:
             raise ValueError("QuestZ legacy pin was lost")
-        if len(actual["files"]) != 75 or actual["dependencies"]["fabric-loader"] != "0.19.5":
-            raise ValueError("Bad alpha.4 manifest")
+        if len(actual["files"]) != 75 or actual["dependencies"]["fabric-loader"] != FABRIC_LOADER:
+            raise ValueError("Bad alpha.5 manifest")
         return {"output": str(target), "sha256": hashlib.sha256(target.read_bytes()).hexdigest(),
                 "entries": len(z.namelist()), "mods": 68, "manifest_files": 75,
-                "loader": "0.19.5", "cobblemon": "1.8.4",
+                "loader": FABRIC_LOADER, "cobblemon": "1.8.4",
                 "source_updated_mod_versions": len(version_ids),
                 "nests_dens_removed": True, "questz": "1.0.1", "version": ALPHA_VERSION,
                 "minecraft_runtime_tested": False}

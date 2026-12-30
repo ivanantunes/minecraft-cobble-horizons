@@ -92,7 +92,7 @@ def audit(file):
         if len(quests) != 151:
             errors.append(f"Expected current campaign of 151 definitions, got {len(quests)}")
         manifest = json.loads(z.read("modrinth.index.json"))
-        if manifest["dependencies"] != {"minecraft":"1.21.1","fabric-loader":"0.19.5"}:
+        if manifest["dependencies"] != {"minecraft":"1.21.1","fabric-loader":"0.20.1"}:
             errors.append("Unexpected base dependencies")
         paths = [f["path"] for f in manifest["files"]]
         if "mods/questz-1.0.1.jar" not in paths or any("nestsdens" in p.lower() for p in paths):
