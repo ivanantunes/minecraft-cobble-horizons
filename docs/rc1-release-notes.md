@@ -1,6 +1,6 @@
-# CobbleHorizons 1.3.0 — Living Horizons (RC1)
+# CobbleHorizons 1.3.0 — Living Horizons
 
-Minecraft 1.21.1 · Fabric 0.20.1 · Java 21 · Cobblemon 1.8.4. Release candidate; not published.
+Minecraft 1.21.1 · Fabric 0.20.1 · Java 21 · Cobblemon 1.8.4. Final package prepared for publication; not yet public.
 
 ## Ready in code
 150 active quests (43 more than public 1.2.0), the existing League, six regional and three structure surveys plus two expedition capstones, twelve Species Records and Species Atlas, expanded Alpha/Shiny/battle/capture/evolution research, Mega Mastery, five Legendary Monuments summon records and masteries, Living Horizons Master, Mass Outbreaks 1.1.2, 78 shop offers. 68 mods, frozen Alpha 5 file hashes. No new dependency upgrades. Existing menu art and six music tracks retained; loading title and quest root updated.
@@ -14,4 +14,4 @@ Species Records use exact active-party species, not capture-only triggers. Nativ
 ## Suggested Modrinth description (unpublished)
 **Living Horizons — a new chapter in your Pokémon journey.** Explore regional and ancient landmarks, build your species records, complete the CobbleHorizons League and unlock Legendary, Mega, Alpha and Shiny Research. Discover Mass Outbreaks and an expanded PokéMart. With Cobblemon 1.8.4 and 150 active quests, the journey continues beyond Champion. Back up your 1.2.0 worlds before upgrading; Nests & Dens is no longer included.
 
-See [migration guide](rc1-migration-guide.md) and [QA status](rc1-validation.md). No stable release until acceptance.
+See [migration guide](rc1-migration-guide.md) and [QA status](rc1-validation.md). RC1 passed the owner's quick singleplayer and initial old-world tests. Full campaign, comprehensive migration and dedicated server remain unverified. Back up all worlds. Publication awaits owner approval.

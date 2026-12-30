@@ -186,3 +186,7 @@ Implemented six regional surveys and Horizon Atlas, five post-League research mi
 ## RC1 — Feature freeze
 
 The core Living Horizons scope is implemented. See [RC1 release notes](rc1-release-notes.md) and [migration guide](rc1-migration-guide.md). Optional badge-gated shops, capture-only hunts, dedicated repeatable custom quests, major QuestZ/Myths migrations and new visual artwork are not part of this candidate. The exact Alpha 5 file set is frozen. Release remains conditional on smoke tests, server and migration evidence, not merely static validation.
+
+## 1.3.0 — Publication preparation (2026-12-30)
+
+Owner reports successful RC1 quick gameplay and initial old-world test. No dedicated server is available. Prepare a singleplayer-focused final release, disclose remaining runtime limitations and advise backups. No dependency or gameplay changes from RC1; only release identity and loading-window text. Merge and publish only with owner approval.

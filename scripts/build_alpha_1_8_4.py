@@ -28,7 +28,7 @@ INVENTORY = "docs/migration-1.8.4-upload-inventory.json"
 NESTS_VERSION = "e4li5aWm"
 QUESTZ_NEW_VERSION = "v0nd0uqn"
 QUESTZ_PROJECT = "q1Xo6imm"
-ALPHA_VERSION = "1.3.0-rc.1"
+ALPHA_VERSION = "1.3.0"
 FROZEN_FILES_SHA256 = "687a2452a230113ec8f7a2c2e9a35327e1871b2d91e81fa753fd33f1e2451873"
 FABRIC_LOADER = "0.20.1"
 OUTBREAKS_PROJECT = "nxE2RfXE"
@@ -202,9 +202,9 @@ def build(baseline: Path, repo: Path, target: Path) -> dict:
             elif path.startswith(("mods/xaeroworldmap-","mods/xaerominimap-","mods/emi-","mods/fancymenu_")):
                 f["env"]["server"] = "optional"
         manifest["dependencies"]["fabric-loader"] = FABRIC_LOADER
-        manifest["name"] = "CobbleHorizons 1.3.0 RC1 — Living Horizons"
+        manifest["name"] = "CobbleHorizons 1.3.0 — Living Horizons"
         manifest["versionId"] = ALPHA_VERSION
-        manifest["summary"] = "Living Horizons release candidate: League, research, expeditions and a refreshed PokéMart."
+        manifest["summary"] = "Living Horizons: League, research, expeditions and a refreshed PokéMart."
         included = set(src.namelist())
         for old in included:
             if old.startswith("overrides/datapacks/CobbleHorizons-") and not old.endswith("/") and old not in firstparty:
@@ -235,7 +235,7 @@ def build(baseline: Path, repo: Path, target: Path) -> dict:
         if [f["path"] for f in actual["files"] if f["path"].lower().startswith("mods/questz-")] != ["mods/questz-1.0.1.jar"]:
             raise ValueError("QuestZ legacy pin was lost")
         if len(actual["files"]) != 75 or actual["dependencies"]["fabric-loader"] != FABRIC_LOADER:
-            raise ValueError("Bad RC1 manifest")
+            raise ValueError("Bad 1.3.0 manifest")
         return {"output": str(target), "sha256": hashlib.sha256(target.read_bytes()).hexdigest(),
                 "entries": len(z.namelist()), "mods": 68, "manifest_files": 75,
                 "loader": FABRIC_LOADER, "cobblemon": "1.8.4",

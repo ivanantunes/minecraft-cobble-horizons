@@ -1,4 +1,4 @@
-name: Build CobbleHorizons 1.3.0 RC1 - Cobblemon 1.8.4
+name: Build CobbleHorizons 1.3.0 - Cobblemon 1.8.4
 
 on:
   push:
@@ -40,34 +40,34 @@ jobs:
             https://github.com/ivanantunes/minecraft-cobble-horizons/releases/download/v1.2.0/CobbleHorizons.1.2.0.mrpack \
             -o /tmp/CobbleHorizons-v1.2.0.mrpack
           echo 'fccfeb290946191c30f6c5e2783fc90e3564e04b36d3794d8c666d73ce57a40a  /tmp/CobbleHorizons-v1.2.0.mrpack' | sha256sum -c -
-      - name: Build pinned 1.8.4 rc.1 MRPack
+      - name: Build pinned 1.8.4 final MRPack
         run: |
           python scripts/build_alpha_1_8_4.py \
             --baseline /tmp/CobbleHorizons-v1.2.0.mrpack --repo . \
-            --output dist/CobbleHorizons-1.3.0-rc.1.mrpack \
+            --output dist/CobbleHorizons-1.3.0.mrpack \
             --report dist/rc1-build-report.json
       - name: Strict datapack and MRPack validation
         run: |
           python scripts/validate_pack.py --source . \
-            --mrpack dist/CobbleHorizons-1.3.0-rc.1.mrpack \
+            --mrpack dist/CobbleHorizons-1.3.0.mrpack \
             --output dist/rc1-audit.json
       - name: Audit packaged campaign semantics and reward overlaps
-        run: python scripts/audit_progression.py dist/CobbleHorizons-1.3.0-rc.1.mrpack --report dist/progression-audit.json
+        run: python scripts/audit_progression.py dist/CobbleHorizons-1.3.0.mrpack --report dist/progression-audit.json
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '21'
       - name: Verify all manifest JARs and Fabric dependency predicates
-        run: python scripts/check_fabric_dependencies.py dist/CobbleHorizons-1.3.0-rc.1.mrpack --report dist/fabric-dependency-audit.json
+        run: python scripts/check_fabric_dependencies.py dist/CobbleHorizons-1.3.0.mrpack --report dist/fabric-dependency-audit.json
       - name: Audit release identity, progression, economy and external advancement references
-        run: python scripts/audit_release_candidate.py dist/CobbleHorizons-1.3.0-rc.1.mrpack --baseline /tmp/CobbleHorizons-v1.2.0.mrpack --report dist/rc1-release-audit.json
-      - name: Upload RC1 for manual Minecraft tests only
+        run: python scripts/audit_release_candidate.py dist/CobbleHorizons-1.3.0.mrpack --baseline /tmp/CobbleHorizons-v1.2.0.mrpack --report dist/rc1-release-audit.json
+      - name: Upload final artifact for publication approval
         if: success()
         uses: actions/upload-artifact@v4
         with:
-          name: CobbleHorizons-1.3.0-rc.1-TEST
+          name: CobbleHorizons-1.3.0-PUBLICATION-READY
           path: |
-            dist/CobbleHorizons-1.3.0-rc.1.mrpack
+            dist/CobbleHorizons-1.3.0.mrpack
             dist/rc1-build-report.json
             dist/rc1-audit.json
             dist/progression-audit.json
@@ -77,4 +77,4 @@ jobs:
             docs/rc1-migration-guide.md
           retention-days: 30
 
-# Do not publish to Modrinth or merge until runtime and save migration pass.
+# Build only. Publication and merge require explicit owner approval; dedicated server remains unverified.

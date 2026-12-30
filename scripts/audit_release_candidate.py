@@ -29,7 +29,7 @@ def audit(pack,baseline):
         if not econ.get("earnCobbleDollarsFromNPC") or econ.get("earnCobbleDollarsFromWildPokemon") or econ.get("cobbleDollarsIncomeMultiplier")!=1.0:errors.append("Unexpected income policy")
         m=json.loads(z.read("modrinth.index.json"))
         paths={f["path"]:f for f in m["files"]}
-        if m["versionId"]!="1.3.0-rc.1" or len(paths)!=75:errors.append("Incorrect RC manifest")
+        if m["versionId"]!="1.3.0" or len(paths)!=75:errors.append("Incorrect RC manifest")
         if CACHE.intersection(z.namelist()):errors.append("Runtime cache bundled")
         if any(p.startswith("shaderpacks/") and f["env"]["server"]!="unsupported" for p,f in paths.items()):errors.append("Shader distribution mismatch")
         ext=set();itemrefs=set(offers);graph={};rewards=collections.Counter()
@@ -81,7 +81,7 @@ def audit(pack,baseline):
         for item in sorted(itemrefs):
             if item.split(":")[0] in {"cobblemon","mega_showdown","legendarymonuments"} and item not in asset_evidence:unresolved.append(item)
         if unresolved:warnings.append("No matching asset/translation evidence; registry check required: "+str(unresolved))
-        result={"advancements":len(q),"legacy_advancement_ids_preserved":len(prior),"shop_offers":len(offers),"quest_currency_total":sum(rewards.values()),"currency_by_branch":dict(rewards),"external_advancements_checked":sorted(ext),"item_references":len(itemrefs),"item_asset_evidence_missing":unresolved,"errors":errors,"warnings":warnings,"limits":"No battle or cumulative-event simulation; asset evidence is not runtime registry validation. Dedicated server and save migration remain required."}
+        result={"advancements":len(q),"legacy_advancement_ids_preserved":len(prior),"shop_offers":len(offers),"quest_currency_total":sum(rewards.values()),"currency_by_branch":dict(rewards),"external_advancements_checked":sorted(ext),"item_references":len(itemrefs),"item_asset_evidence_missing":unresolved,"errors":errors,"warnings":warnings,"limits":"No battle or cumulative-event simulation; asset evidence is not runtime registry validation. Dedicated server and comprehensive save migration remain unverified."}
         return result
 if __name__=="__main__":
     p=argparse.ArgumentParser();p.add_argument("pack",type=Path);p.add_argument("--baseline",type=Path,required=True);p.add_argument("--report",type=Path,required=True);a=p.parse_args()
