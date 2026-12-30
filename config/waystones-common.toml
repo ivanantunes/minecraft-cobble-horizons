@@ -22,9 +22,6 @@ disableTextGlow = false
 # If enabled, Waystones will add markers for waystones and sharestones to Dynmap.
 dynmap = true
 
-# Set to true to apply Waystones' entity teleport packet fix to all entity teleports, including vanilla and other mods.
-fixVanillaTeleportBug = false
-
 # If enabled, JourneyMap waypoints will be created for each activated waystone.
 journeyMap = true
 
@@ -32,6 +29,9 @@ journeyMap = true
 preferJourneyMapIntegrationMod = true
 
 [general]
+
+# Preserve activation-only access; introduced in Waystones 21.1.41.
+allowEveryoneToManageGlobalWaystones = false
 
 # Add "GLOBAL" to allow every player to create global waystones.
 allowedVisibilities = [  ]

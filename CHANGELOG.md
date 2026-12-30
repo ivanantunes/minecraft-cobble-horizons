@@ -2,13 +2,18 @@
 
 All notable changes to CobbleHorizons are documented here.
 
-## [1.3.1] — In development
+## [1.3.1] — Release candidate (unpublished)
 
 - Temporarily remove Cobblemon Outbreaks 1.1.2 due to confirmed `NoSuchMethodError` with Cobblemon 1.8.4.
 - Repair eight invalid battle/evolution criteria without changing IDs, criterion names, counts, prerequisites or rewards; restore their dependent quest branches.
 - Correct obsolete default Iris shader filename.
 - Generate targeted compatibility data overrides for the pinned Legendary Monuments and Cobblemon Extra Structures JARs; review other log findings.
-- Preserve worlds and existing player data. Test candidate only; no release yet.
+- Repair 8,294 missing footstep mappings using native sound materials, with a stone fallback where needed.
+- Migrate Waystones configuration, stop duplicate resource-pack copy requests, and use native ETF defaults.
+- Resolve 23 obsolete spawn preset references in 17 Myths & Legends encounter definitions while preserving IDs, weights and explicit requirements.
+- Disable new generation of the broken nonlegendary Traditional Village variant; keep the registry ID and existing chunks.
+- Remove the optional problematic MakeUp shader; keep BSL and Complementary. Avoid duplicate biome cache mixins and use standard vanilla data-fixer initialization.
+- Preserve worlds and existing player data. Release candidate only; no release yet.
 
 ## [1.3.0] — Unreleased
 
