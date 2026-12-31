@@ -1,0 +1,87 @@
+name: Publish CobbleHorizons v1.3.1
+on:
+  push:
+    branches: [master]
+    paths:
+      - .github/workflows/publish-v1.3.1.yml
+permissions:
+  actions: read
+  contents: write
+  pull-requests: read
+concurrency:
+  group: publish-cobblehorizons-v1.3.1
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.repository == 'ivanantunes/minecraft-cobble-horizons' && github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TAG: v1.3.1
+      TARGET: 6cc43e11061e2ee62254f1ed4b15744aa71c1456
+      APPROVED: a302a24175b8ea58396dd05df20f8c9dfbbf0b76
+      EXPECTED_SHA: b4533327e9e708031050ee0c735ecfeda501e4b96d5452f5bf3d93e3160567d1
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify approved merged source and final artifact
+        run: |
+          set -euo pipefail
+          git merge-base --is-ancestor "$TARGET" HEAD
+          test "$(git rev-parse "$TARGET^{tree}")" = "9b81cba6962ce46bd45d3c01d28920b538c292f7"
+          test "$(git rev-parse "$APPROVED^{tree}")" = "9b81cba6962ce46bd45d3c01d28920b538c292f7"
+          test "$(gh run view 52876974767 --json conclusion --jq .conclusion)" = success
+          test "$(gh run view 52876974767 --json headSha --jq .headSha)" = "$APPROVED"
+          gh run download 52876974767 --name CobbleHorizons-1.3.1 --dir approved
+          mapfile -t packages < <(find approved -type f -name 'CobbleHorizons-1.3.1.mrpack')
+          test "${#packages[@]}" -eq 1
+          cp "${packages[0]}" CobbleHorizons.1.3.1.mrpack
+          printf '%s  %s\n' "$EXPECTED_SHA" CobbleHorizons.1.3.1.mrpack > CobbleHorizons.1.3.1.mrpack.sha256
+          sha256sum -c CobbleHorizons.1.3.1.mrpack.sha256
+          python - <<'PY'
+          import json, zipfile
+          with zipfile.ZipFile("CobbleHorizons.1.3.1.mrpack") as z:
+              assert z.testzip() is None
+              m=json.loads(z.read("modrinth.index.json"))
+              assert m["versionId"]=="1.3.1"
+              assert len(m["files"])==73
+              assert sum(f["path"].startswith("mods/") for f in m["files"])==67
+              assert not any("outbreaks" in f["path"].lower() for f in m["files"])
+              assert m["dependencies"]=={"minecraft":"1.21.1","fabric-loader":"0.20.1"}
+          PY
+      - name: Publish verified stable release
+        run: |
+          set -euo pipefail
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "Release already exists; refusing to overwrite it."
+            exit 1
+          fi
+          if gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$TAG" >/dev/null 2>&1; then
+            echo "Tag already exists; refusing to overwrite it."
+            exit 1
+          fi
+          cp docs/release-v1.3.1.md release-notes.md
+          printf '\n---\n\n**SHA-256:** `%s`\n\n[Full changelog](https://github.com/ivanantunes/minecraft-cobble-horizons/blob/v1.3.1/CHANGELOG.md) · [Full comparison](https://github.com/ivanantunes/minecraft-cobble-horizons/compare/v1.3.0...v1.3.1)\n' "$EXPECTED_SHA" >> release-notes.md
+          gh release create "$TAG" CobbleHorizons.1.3.1.mrpack CobbleHorizons.1.3.1.mrpack.sha256 \
+            --target "$TARGET" --title "CobbleHorizons 1.3.1" --notes-file release-notes.md --draft
+          rid="$(gh api "repos/$GITHUB_REPOSITORY/releases" --jq '.[] | select(.tag_name=="v1.3.1" and .draft) | .id')"
+          test -n "$rid"
+          actual="$(gh api "repos/$GITHUB_REPOSITORY/releases/$rid/assets" --jq '.[] | select(.name=="CobbleHorizons.1.3.1.mrpack" and .state=="uploaded") | .digest')"
+          test "$actual" = "sha256:$EXPECTED_SHA"
+          gh release edit "$TAG" --draft=false --prerelease=false --latest
+          test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$TAG" --jq .object.sha)" = "$TARGET"
+          gh release view "$TAG" --json url,isDraft,isPrerelease,tagName,assets
+      - name: Delete only the merged hotfix branch
+        run: |
+          set -euo pipefail
+          test "$(gh pr view 5 --json state --jq .state)" = MERGED
+          branch_ref="repos/$GITHUB_REPOSITORY/git/ref/heads/hotfix/1.3.1-stability"
+          if current="$(gh api "$branch_ref" --jq .object.sha 2>/dev/null)"; then
+            test "$current" = "$APPROVED"
+            gh api --method DELETE "repos/$GITHUB_REPOSITORY/git/refs/heads/hotfix/1.3.1-stability"
+            echo "Merged hotfix branch deleted."
+          else
+            echo "Hotfix branch already absent."
+          fi
