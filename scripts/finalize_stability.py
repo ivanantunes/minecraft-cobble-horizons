@@ -117,8 +117,8 @@ def apply(entries,manifest,source):
     # Keep Iris, Sodium, Complementary and BSL exactly as before.
     assert sum(f["path"]==SHADER for f in files)==1
     manifest["files"]=[f for f in files if f["path"]!=SHADER]
-    manifest["versionId"]="1.3.1-rc.1";manifest["name"]="CobbleHorizons 1.3.1 RC1 — Stability Hotfix"
-    manifest["summary"]="Integrated stability candidate: restored quests, safer encounters, sound mappings and configuration fixes."
+    manifest["versionId"]="1.3.1";manifest["name"]="CobbleHorizons 1.3.1 — Stability Hotfix"
+    manifest["summary"]="Stability hotfix: restored quests, safer encounters, sound mappings and configuration fixes."
     entries["modrinth.index.json"]=jbytes(manifest)
     for path in ["config/waystones-common.toml","config/global_packs.toml","config/defaultoptions/options.txt","config/modernfix-mixins.properties","config/drippyloadingscreen/options.txt"]:
         entries["overrides/"+path]=(source/path).read_bytes()

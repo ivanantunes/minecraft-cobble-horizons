@@ -7,7 +7,7 @@ def main():
     with zipfile.ZipFile(sys.argv[1]) as old,zipfile.ZipFile(sys.argv[2]) as new:
         assert new.testzip() is None
         a=json.loads(old.read("modrinth.index.json"));b=json.loads(new.read("modrinth.index.json"))
-        assert b["versionId"]=="1.3.1-rc.1"
+        assert b["versionId"]=="1.3.1"
         assert b["files"]==[f for f in a["files"] if f["path"] not in {REMOVED,SHADER}]
         assert a["dependencies"]==b["dependencies"] and len(b["files"])==73
         ids=[n for n in old.namelist() if n.startswith("overrides/"+Q) and n.endswith(".json")]

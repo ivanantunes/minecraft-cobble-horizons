@@ -11,7 +11,7 @@ QUESTS=("evolve_first","evolve_05","evolve_15","battle_10","battle_25","research
 Q="datapacks/CobbleHorizons-QuestZ/data/cobblehorizons/advancement/questz/"
 COMPAT="overrides/datapacks/CobbleHorizons-Stability/"
 REMOVED="mods/cobblemon_outbreaks-fabric-1.1.2.jar"
-VERSION="1.3.1-rc.1"
+VERSION="1.3.1"
 def jbytes(x):return (json.dumps(x,indent=2,ensure_ascii=False)+"\n").encode()
 def get(url):
     with urllib.request.urlopen(urllib.request.Request(url,headers={"User-Agent":"CobbleHorizons/1.3.1 stability QA"}),timeout=120) as r:return r.read()
@@ -77,7 +77,7 @@ def build(base,out,source,online=True):
     original=list(m["files"])
     if sum(f["path"]==REMOVED for f in original)!=1:raise ValueError("Outbreak manifest mismatch")
     m["files"]=[f for f in original if f["path"]!=REMOVED]
-    m["versionId"]=VERSION;m["name"]="CobbleHorizons 1.3.1 RC1 — Stability Hotfix";m["summary"]="Test build: restore campaign predicates and prevent the incompatible Outbreaks crash."
+    m["versionId"]=VERSION;m["name"]="CobbleHorizons 1.3.1 — Stability Hotfix";m["summary"]="Stability hotfix: restored quests, safer encounters, sound mappings and configuration fixes."
     entries["modrinth.index.json"]=jbytes(m)
     entries.pop("overrides/config/cobblemon_outbreaks.json",None)
     for name in QUESTS:
