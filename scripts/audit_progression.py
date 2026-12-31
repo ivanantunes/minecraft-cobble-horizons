@@ -47,6 +47,14 @@ def audit(file):
                     errors.append(f"{name}/{key}: unknown trigger {trigger}")
                 elif set(cond) - TRIGGERS[trigger] - {"player"}:
                     errors.append(f"{name}/{key}: unknown condition keys {set(cond) - TRIGGERS[trigger] - {'player'}}")
+                if trigger in {"cobblemon:battles_won", "cobblemon:pokemon_evolved"}:
+                    player = cond.get("player")
+                    if not isinstance(player, list) or not any(
+                        isinstance(x, dict) and x.get("condition") == "minecraft:entity_properties"
+                        and x.get("entity") == "this"
+                        and x.get("predicate", {}).get("type_specific", {}).get("advancements", {}).get(doc.get("parent")) is True
+                        for x in player):
+                        errors.append(f"{name}/{key}: strict Cobblemon player predicate must be a loot-condition array with parent gate")
                 if name.startswith("questz/species_"):
                     expected = "cobblemon:" + name.split("species_", 1)[1]
                     if trigger != "cobblemon:party" or cond.get("party") != [expected]:

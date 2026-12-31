@@ -2,7 +2,20 @@
 
 All notable changes to CobbleHorizons are documented here.
 
-## [1.3.0] — Unreleased
+## [1.3.1] — Prepared for release (unpublished)
+
+- Temporarily remove Cobblemon Outbreaks 1.1.2 due to confirmed `NoSuchMethodError` with Cobblemon 1.8.4.
+- Repair eight invalid battle/evolution criteria without changing IDs, criterion names, counts, prerequisites or rewards; restore their dependent quest branches.
+- Correct obsolete default Iris shader filename.
+- Generate targeted compatibility data overrides for the pinned Legendary Monuments and Cobblemon Extra Structures JARs; review other log findings.
+- Repair 8,294 missing footstep mappings using native sound materials, with a stone fallback where needed.
+- Migrate Waystones configuration, stop duplicate resource-pack copy requests, and use native ETF defaults.
+- Resolve 23 obsolete spawn preset references in 17 Myths & Legends encounter definitions while preserving IDs, weights and explicit requirements.
+- Disable new generation of the broken nonlegendary Traditional Village variant; keep the registry ID and existing chunks.
+- Remove the optional problematic MakeUp shader; keep BSL and Complementary. Avoid duplicate biome cache mixins and use standard vanilla data-fixer initialization.
+- Preserve quest IDs, rewards and world data files in the package. Owner approved RC1 gameplay and new-world startup/shutdown; final archive changes only release identity and loading title. See the known limitations in docs/release-v1.3.1.md. Publication pending.
+
+## [1.3.0] — 2026-12-30
 
 ### Living Horizons
 - Updated Cobblemon to 1.8.4 and Fabric Loader to 0.20.1 on Minecraft 1.21.1 / Java 21.

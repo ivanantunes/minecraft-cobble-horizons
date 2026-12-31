@@ -22,14 +22,20 @@
       "trigger": "cobblemon:battles_won",
       "conditions": {
         "count": 25,
-        "player": {
-          "type_specific": {
-            "type": "minecraft:player",
-            "advancements": {
-              "cobblehorizons:questz/battle_10": true
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type_specific": {
+                "type": "minecraft:player",
+                "advancements": {
+                  "cobblehorizons:questz/battle_10": true
+                }
+              }
             }
           }
-        }
+        ]
       }
     }
   },

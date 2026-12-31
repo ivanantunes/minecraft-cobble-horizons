@@ -45,14 +45,24 @@ def dependency_gate(quest: dict, parent: str) -> bool:
         if not isinstance(conditions, dict):
             continue
         player = conditions.get("player", {})
-        if not isinstance(player, dict):
-            continue
-        type_specific = player.get("type_specific", {})
-        if not isinstance(type_specific, dict):
-            continue
-        advancements = type_specific.get("advancements", {})
-        if isinstance(advancements, dict) and advancements.get(parent) is True:
-            gated.add(key)
+        # Vanilla criteria accept an entity predicate object. Certain Cobblemon
+        # criteria use the strict loot-context predicate list codec instead.
+        predicates = [player] if isinstance(player, dict) else [
+            x.get("predicate", {}) for x in player if isinstance(x, dict)
+            and x.get("condition") == "minecraft:entity_properties"
+            and x.get("entity") == "this"
+        ] if isinstance(player, list) else []
+        for predicate in predicates:
+            if not isinstance(predicate, dict):
+                continue
+            type_specific = predicate.get("type_specific", {})
+            if not isinstance(type_specific, dict):
+                continue
+            advancements = type_specific.get("advancements", {})
+            if isinstance(advancements, dict) and advancements.get(parent) is True:
+                gated.add(key)
+        if criterion.get("trigger") in {"cobblemon:battles_won", "cobblemon:pokemon_evolved"} and not isinstance(player, list):
+            gated.discard(key)
     # At least one mandatory AND-group must consist entirely of gated criteria.
     # An optional OR branch containing a gate is not sufficient.
     return any(isinstance(group, list) and group and all(key in gated for key in group)

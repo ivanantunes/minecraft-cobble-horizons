@@ -1,4 +1,4 @@
-> **Living Horizons 1.3.0:** final package prepared, not yet public. Minecraft 1.21.1 / Cobblemon 1.8.4 / Fabric 0.20.1 / Java 21, 68 mods, 150 gameplay quests and 78 shop offers. See [1.3.0 release notes](docs/rc1-release-notes.md), [migration guide](docs/rc1-migration-guide.md) and [test results](docs/rc1-validation.md). The latest public version and historical sections below remain 1.2.0.
+> **Stability Hotfix 1.3.1:** final package prepared after owner RC1 acceptance; not yet published. Minecraft 1.21.1 / Cobblemon 1.8.4 / Fabric 0.20.1 / Java 21, 67 mods, 150 gameplay quests and 78 shop offers. Mass Outbreaks is temporarily removed. See [1.3.1 release notes](docs/release-v1.3.1.md) and [hotfix QA](docs/stability-hotfix-1.3.1.md). The public release remains 1.3.0 until publication.
 
 <div align="center">
 
